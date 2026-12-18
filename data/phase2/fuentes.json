@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "id": "lluvia-local-fixture",
+      "type": "rainfall",
+      "name": "Fixture local sintético de lluvia",
+      "status": "fixture_only",
+      "contacted": false,
+      "base_url": null,
+      "notes": "Datos sintéticos claramente no observados; no usar para decisiones."
+    },
+    {
+      "id": "noaa-registry-placeholder",
+      "type": "noaa",
+      "name": "NOAA (registro pendiente)",
+      "status": "not_configured",
+      "contacted": false,
+      "base_url": null,
+      "notes": "El endpoint y credenciales deben configurarse en una fase posterior. No se realizaron contactos."
+    }
+  ]
+}

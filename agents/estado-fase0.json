@@ -1,0 +1,159 @@
+{
+  "fase": "Fase 0",
+  "plataforma": "GitHub/GHCR",
+  "actualizado_en": "2026-12-17",
+  "agentes": [
+    {
+      "id": "orquestador",
+      "responsabilidad": "Planificación, dependencias e integración",
+      "estado": "activo",
+      "ultimo_handoff": null,
+      "bloqueo": null
+    },
+    {
+      "id": "arquitectura",
+      "responsabilidad": "Contratos y mapa del sistema",
+      "estado": "validado",
+      "ultimo_handoff": "ARQ-001",
+      "bloqueo": null
+    },
+    {
+      "id": "datos-ingesta",
+      "responsabilidad": "Validación de endpoints y fuentes",
+      "estado": "validado",
+      "ultimo_handoff": "DAT-001",
+      "bloqueo": "URLs reales y licencias por confirmar"
+    },
+    {
+      "id": "backend",
+      "responsabilidad": "FastAPI, API y dominios",
+      "estado": "implementado",
+      "ultimo_handoff": "API-002",
+      "bloqueo": null
+    },
+    {
+      "id": "gis-raster",
+      "responsabilidad": "PostGIS y procesamiento geoespacial",
+      "estado": "implementado",
+      "ultimo_handoff": "GIS-001",
+      "bloqueo": "Fuente real SIGRID pendiente de URL, términos y licencias; no contactada"
+    },
+    {
+      "id": "datos-seguridad",
+      "responsabilidad": "Esquemas, roles y controles",
+      "estado": "pendiente",
+      "ultimo_handoff": null,
+      "bloqueo": "Esquema y controles posteriores al scaffold"
+    },
+    {
+      "id": "frontend",
+      "responsabilidad": "Angular, MapLibre y UI",
+      "estado": "implementado",
+      "ultimo_handoff": "WEB-001",
+      "bloqueo": null
+    },
+    {
+      "id": "devops",
+      "responsabilidad": "Docker, Compose y CI",
+      "estado": "implementado",
+      "ultimo_handoff": "OPS-002",
+      "bloqueo": "Dominio, VPS y SSH externos"
+    },
+    {
+      "id": "qa-rendimiento",
+      "responsabilidad": "Pruebas, carga y aceptación",
+      "estado": "implementado",
+      "ultimo_handoff": "QA-002",
+      "bloqueo": null
+    },
+    {
+      "id": "observabilidad-operaciones",
+      "responsabilidad": "Métricas, respaldos y recuperación",
+      "estado": "pendiente",
+      "ultimo_handoff": null,
+      "bloqueo": "Observabilidad completa programada para fases posteriores"
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "ARQ-001",
+      "de": "arquitectura",
+      "para": ["backend", "frontend", "devops"],
+      "entregable": "Arquitectura web/backend y mapa inicial",
+      "estado": "cerrado",
+      "archivos": ["docs/ARQUITECTURA.md", "docs/MAPA_SISTEMA.md"]
+    },
+    {
+      "id": "DAT-001",
+      "de": "datos-ingesta",
+      "para": ["backend", "arquitectura", "qa-rendimiento"],
+      "entregable": "Validador robusto de endpoints",
+      "estado": "cerrado",
+      "archivos": ["scripts/validar_endpoints.py", "scripts/tests/test_validar_endpoints.py"]
+    },
+    {
+      "id": "API-001",
+      "de": "backend",
+      "para": ["frontend", "devops", "qa-rendimiento"],
+      "entregable": "API mínima /salud y /estado",
+      "estado": "cerrado",
+      "archivos": ["api/app/main.py", "tests/test_api.py"]
+    },
+    {
+      "id": "WEB-001",
+      "de": "frontend",
+      "para": ["devops", "qa-rendimiento"],
+      "entregable": "Shell Angular zoneless",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app"]
+    },
+    {
+      "id": "OPS-001",
+      "de": "devops",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Compose y CI básica",
+      "estado": "cerrado",
+      "archivos": ["compose.yaml", ".github/workflows/phase0-validation.yml"]
+    },
+    {
+      "id": "QA-001",
+      "de": "qa-rendimiento",
+      "para": ["orquestador"],
+      "entregable": "Validación Python y Angular",
+      "estado": "cerrado",
+      "archivos": ["tests/test_api.py", "scripts/tests/test_validar_endpoints.py", "web/angular-app/src/app/app.spec.ts"]
+    },
+    {
+      "id": "API-002",
+      "de": "backend",
+      "para": ["frontend", "devops", "qa-rendimiento"],
+      "entregable": "OpenAPI, response models y logging JSON estructurado",
+      "estado": "cerrado",
+      "archivos": ["api/app/main.py", "tests/test_api.py"]
+    },
+    {
+      "id": "OPS-002",
+      "de": "devops",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Hardening runtime del API y CI actualizada",
+      "estado": "cerrado",
+      "archivos": ["compose.yaml", ".github/workflows/phase0-validation.yml"]
+    },
+    {
+      "id": "GIS-001",
+      "de": "gis-raster",
+      "para": ["arquitectura", "backend", "datos-ingesta", "frontend", "devops", "qa-rendimiento"],
+      "entregable": "Base PostGIS/SIGRID-ready Phase 1, índice GiST y fixtures demo",
+      "estado": "cerrado",
+      "archivos": ["db/migrations/001_phase1_postgis.sql", "db/migrations/002_phase1_demo_seed.sql", "data/demo/sigrid-ready-demo.geojson", "docs/FASE1_POSTGIS_SIGRID.md", "compose.yaml"]
+    },
+    {
+      "id": "QA-002",
+      "de": "qa-rendimiento",
+      "para": ["orquestador"],
+      "entregable": "Pruebas de Compose, Caddy y estado de agentes",
+      "estado": "cerrado",
+      "archivos": ["scripts/tests/test_phase0_config.py", ".github/workflows/phase0-validation.yml"]
+    }
+  ]
+}

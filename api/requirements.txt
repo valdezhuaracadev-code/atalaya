@@ -1,0 +1,12 @@
+--only-binary=:all:
+fastapi==0.168.3
+pydantic==2.14.4
+uvicorn==0.58.0
+SQLAlchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.10
+GeoAlchemy2==0.21.0
+argon2-cffi==25.1.0
+PyJWT==2.15.1
+rasterio==1.5.2
+valkey==6.2.0

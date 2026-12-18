@@ -1,0 +1,51 @@
+name: Phase 0 validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Compile Python sources
+        run: python -m compileall -q api scripts tests
+
+      - name: Run endpoint validation
+        run: python scripts/validar_endpoints.py data/fuentes.csv endpoint_validation.csv
+
+      - name: Validate agent state
+        run: python scripts/validar_estado_agentes.py
+
+      - name: Validate Docker Compose configuration
+        run: docker compose -f compose.yaml config --quiet
+
+      - name: Validate Caddyfile syntax
+        run: docker run --rm -v "$PWD/Caddyfile:/Caddyfile:ro" caddy:2.11.9-alpine caddy validate --config /Caddyfile --adapter caddyfile
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/angular-app/package-lock.json
+
+      - name: Install Angular dependencies
+        working-directory: web/angular-app
+        run: npm ci
+
+      - name: Build Angular
+        working-directory: web/angular-app
+        run: npm run build
+
+      - name: Test Angular
+        working-directory: web/angular-app
+        run: npm test -- --watch=false

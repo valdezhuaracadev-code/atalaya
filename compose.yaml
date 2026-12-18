@@ -1,0 +1,99 @@
+name: atalaya
+
+services:
+  db:
+    image: postgis/postgis:19-3.7
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-atalaya}
+      POSTGRES_USER: ${POSTGRES_USER:-atalaya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-atalaya-local}
+    networks:
+      - interna
+    volumes:
+      - db_data_v19:/var/lib/postgresql
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-atalaya} -d ${POSTGRES_DB:-atalaya}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  cache:
+    image: valkey/valkey:9.2.2-alpine
+    command: ["valkey-server", "--appendonly", "no", "--save", ""]
+    networks:
+      - interna
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    security_opt:
+      - no-new-privileges=true
+    cap_drop:
+      - ALL
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-atalaya}:${POSTGRES_PASSWORD:-atalaya-local}@db:5432/${POSTGRES_DB:-atalaya}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-}
+      # Internal-only cache address; Valkey is transient storage, never source truth.
+      VALKEY_URL: redis://cache:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    networks:
+      - publica
+      - interna
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  web:
+    build:
+      context: web/angular-app
+      dockerfile: Dockerfile
+    networks:
+      - publica
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    ports:
+      - "8081:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - publica
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+networks:
+  publica:
+  interna:
+    internal: true
+
+volumes:
+  db_data_v19:

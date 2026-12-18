@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "id": "raster-cog-registry-placeholder",
+      "type": "cog",
+      "name": "Ráster/COG (registro pendiente)",
+      "status": "not_configured",
+      "local_cog_available": false,
+      "location": null,
+      "notes": "No se proporcionó un COG local ni un proveedor/catalogo configurado. No se realizó inspección ni se fabricó un COG."
+    }
+  ]
+}

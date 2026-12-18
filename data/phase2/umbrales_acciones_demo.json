@@ -1,0 +1,20 @@
+{
+  "aviso": "Valores y acciones sintéticos para desarrollo; no son umbrales operativos.",
+  "thresholds": [
+    {
+      "id": "demo-lluvia-acumulada",
+      "metric": "lluvia_acumulada_10_dias_mm",
+      "operator": "gte",
+      "value": 9999,
+      "action_id": "demo-revisar",
+      "enabled": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "demo-revisar",
+      "label": "Revisar datos de demostración",
+      "severity": "informativa"
+    }
+  ]
+}

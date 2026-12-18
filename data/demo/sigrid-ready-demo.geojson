@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "name": "sigrid-ready-demo",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "synthetic-001",
+      "properties": {
+        "name": "Synthetic polygon 001",
+        "demo": true,
+        "geographic_claim": false,
+        "source": "Synthetic repository fixture"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[20.0, 10.0], [20.2, 10.0], [20.2, 10.2], [20.0, 10.2], [20.0, 10.0]]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "synthetic-002",
+      "properties": {
+        "name": "Synthetic polygon 002",
+        "demo": true,
+        "geographic_claim": false,
+        "source": "Synthetic repository fixture"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[20.3, 10.0], [20.5, 10.0], [20.5, 10.2], [20.3, 10.2], [20.3, 10.0]]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "contrato": "lluvia-10-dias/v1",
+  "fuente": "lluvia-local-fixture",
+  "origen_datos": "fixture_sintetico_no_observado",
+  "aviso": "Datos fabricados exclusivamente para probar el contrato; no representan mediciones ni pronósticos.",
+  "dias": [
+    {"fecha": "2026-01-01", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-02", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-03", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-04", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-05", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-06", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-07", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-08", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-09", "valor_mm": 0.0, "estado": "fixture"},
+    {"fecha": "2026-01-10", "valor_mm": 0.0, "estado": "fixture"}
+  ]
+}

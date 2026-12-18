@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atalaya.invalid/schemas/job-alert-event",
+  "title": "Job alert event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "job", "status", "occurred_at"],
+  "properties": {
+    "event_type": {"const": "job.alert"},
+    "job": {"type": "string", "minLength": 1},
+    "status": {"enum": ["started", "succeeded", "failed", "cancelled", "unknown"]},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "run_id": {"type": ["string", "null"]},
+    "details": {"type": ["string", "null"], "maxLength": 2000}
+  }
+}
