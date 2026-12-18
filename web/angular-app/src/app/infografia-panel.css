@@ -1,0 +1,70 @@
+:host { display: block; }
+
+.infografia-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem 1rem;
+  margin-bottom: .9rem;
+}
+.infografia-controles label {
+  color: var(--ink-soft);
+  display: flex;
+  flex: 1 1 15rem;
+  flex-direction: column;
+  font-size: .78rem;
+  font-weight: 700;
+  gap: .25rem;
+  max-width: 22rem;
+}
+.infografia-controles select {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  padding: .45rem .6rem;
+}
+
+.infografia-cuerpo {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(13rem, 19rem) minmax(0, 1fr);
+}
+.infografia-vista {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: .55rem;
+}
+.infografia-vista img {
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.infografia-vista .state-note { font-size: .88rem; margin: 0; }
+
+.infografia-acciones { display: flex; flex-direction: column; gap: .6rem; max-width: 22rem; }
+.infografia-btn {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--sea-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  padding: .55rem 1.2rem;
+}
+.infografia-btn.primario { background: var(--sea); border-color: var(--sea); color: #fff; }
+.infografia-btn:hover:not(:disabled) { filter: brightness(.95); }
+.infografia-btn:disabled { cursor: not-allowed; opacity: .55; }
+.infografia-nota { color: var(--muted); font-size: .82rem; margin: 0; }
+.infografia-error { color: var(--danger); font-size: .84rem; margin: 0; }
+
+@media (max-width: 40rem) {
+  .infografia-cuerpo { grid-template-columns: 1fr; }
+  .infografia-vista { margin: 0 auto; max-width: 19rem; width: 100%; }
+}

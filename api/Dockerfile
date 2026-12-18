@@ -11,6 +11,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY api/app/ ./app/
 COPY alembic/ ./alembic/
 COPY alembic.ini .
+COPY data/demo/ ./data/demo/
+COPY data/phase2/ ./data/phase2/
+
+ENV ATALAYA_DATA_DIR=/app/data
 
 RUN useradd --create-home --uid 10001 appuser
 USER appuser

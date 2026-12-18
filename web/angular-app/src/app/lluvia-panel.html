@@ -1,0 +1,144 @@
+<section id="lluvia" class="panel" aria-labelledby="rain-title">
+  <div class="panel-heading">
+    <h2 id="rain-title">¿Va a llover en los próximos días?</h2>
+    <p>Pronóstico de referencia de Open-Meteo, un servicio internacional. No es un aviso oficial de SENAMHI.</p>
+  </div>
+
+  <div class="lluvia-buscador">
+    <form class="lluvia-buscador-forma" (submit)="enviarConsulta($event)">
+      <label class="lluvia-buscador-campo">
+        <span>Ver la lluvia en otro lugar</span>
+        <input
+          type="search"
+          minlength="2"
+          maxlength="80"
+          placeholder="Ciudad o distrito, por ejemplo Piura"
+          [value]="consulta()"
+          (input)="actualizarConsulta($event)"
+          [disabled]="cargando()"
+        />
+      </label>
+      <button class="lluvia-buscador-boton" type="submit" [disabled]="cargando()">Ver</button>
+      <button
+        class="lluvia-mi-ubicacion"
+        type="button"
+        (click)="usarMiUbicacion()"
+        [disabled]="cargando()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+          <circle cx="12" cy="10" r="2.4" />
+        </svg>
+        Usar mi ubicación
+      </button>
+    </form>
+    @if (cargando()) {
+      <p class="lluvia-buscador-estado" role="status">Consultando el pronóstico de ese lugar…</p>
+    } @else if (ubicacionError() || consultaError()) {
+      <p class="lluvia-buscador-error" role="status">{{ ubicacionError() || consultaError() }}</p>
+    }
+  </div>
+
+  @if (real(); as pronostico) {
+    <div class="lluvia-hero" [class.lluvia-hero-seca]="!hayLluvia()">
+      <div class="lluvia-hero-texto">
+        <span class="lluvia-kicker">
+          <span class="lluvia-badge">No oficial</span>
+          Pronóstico de referencia · Open-Meteo
+        </span>
+        <h3>{{ hayLluvia() ? 'Sí, se prevén lluvias' : 'No se prevén lluvias' }}</h3>
+        @if (punto()) {
+          <p class="lluvia-lugar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            <strong>{{ punto() }}</strong>
+            <span>punto de consulta</span>
+          </p>
+        }
+        <p class="lluvia-resumen">{{ resumen() }}</p>
+        @if (dias().length) {
+          <div class="lluvia-cifras" aria-label="Resumen del pronóstico">
+            <div>
+              <strong>{{ acumulado() }} mm</strong>
+              <span>acumulado en {{ dias().length }} días</span>
+            </div>
+            <div>
+              <strong>{{ diasConLluvia() }} de {{ dias().length }}</strong>
+              <span>días con lluvia</span>
+            </div>
+            @if (maxDia(); as max) {
+              <div>
+                <strong>{{ max.valor_mm }} mm</strong>
+                <span>máximo · {{ fechaCorta(max.fecha) }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <div class="lluvia-ilustracion" aria-hidden="true">
+        <svg class="lluvia-svg" viewBox="0 0 230 190" focusable="false">
+          <circle cx="115" cy="92" r="82" fill="rgba(255,255,255,.07)" />
+          <circle cx="115" cy="92" r="62" fill="rgba(255,255,255,.06)" />
+          <ellipse class="charco" cx="115" cy="168" rx="58" ry="6" fill="rgba(173,232,242,.24)" />
+          <g class="nube" fill="#e6f6fa">
+            <circle cx="82" cy="78" r="27" />
+            <circle cx="115" cy="61" r="35" fill="#f4fcfe" />
+            <circle cx="149" cy="80" r="26" />
+            <rect x="66" y="78" width="106" height="30" rx="15" />
+          </g>
+          <g class="gotas" fill="#8fe1f0">
+            <path class="gota gota-1" d="M82 118c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z" />
+            <path class="gota gota-2" d="M109 124c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z" />
+            <path class="gota gota-3" d="M136 116c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z" />
+            <path class="gota gota-4" d="M158 126c0 0-5 6-5 9a5 5 0 0 0 10 0c0-3-5-9-5-9Z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="lluvia-grafico">
+      <div class="lluvia-grafico-cab">
+        <h3>Próximos {{ dias().length }} días</h3>
+        <span>Lluvia prevista por día (mm)</span>
+      </div>
+      <ul class="dias-lista" aria-label="Lluvia prevista por día, en milímetros">
+        @for (dia of dias(); track dia.fecha; let i = $index) {
+          <li
+            [class.dia-max]="dia.fecha === maxDia()?.fecha && dia.valor_mm > 0"
+            [class.dia-seco]="dia.valor_mm <= 0"
+            [style.--i]="i"
+          >
+            <span class="dia-mm" [class.dia-mm-cero]="dia.valor_mm <= 0">
+              {{ dia.valor_mm }}<small>mm</small>
+            </span>
+            <div class="dia-pista" aria-hidden="true">
+              <div class="dia-barra" [style.height.%]="alturaBarra(dia)"></div>
+            </div>
+            <span class="dia-semana">{{ diaSemanaCorto(dia.fecha) }}</span>
+            <span class="dia-fecha">{{ fechaCorta(dia.fecha) }}</span>
+            @if (dia.fecha === maxDia()?.fecha && dia.valor_mm > 0) {
+              <span class="dia-marca">máximo</span>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+
+    <p class="lluvia-fuente">
+      <strong>Fuente:</strong> {{ pronostico.procedencia.fuente }} (no oficial) ·
+      {{ pronostico.procedencia.licencia }} · Consultado el
+      {{ fechaConsulta(pronostico.procedencia.consultado_en) }} · Punto:
+      @if (lugar()) {
+        {{ lugar() }} ·
+      }
+      {{ pronostico.procedencia.latitud }}, {{ pronostico.procedencia.longitud }}
+    </p>
+    <p class="lluvia-ayuda">Referencia: 1 mm de lluvia equivale a 1 litro de agua por metro cuadrado.</p>
+  } @else if (realError()) {
+    <p class="state-note">No hay pronóstico de lluvia disponible en este momento.</p>
+  } @else {
+    <p class="state-note" role="status">Consultando el pronóstico de lluvia…</p>
+  }
+</section>

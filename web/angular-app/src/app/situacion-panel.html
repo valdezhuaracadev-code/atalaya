@@ -1,0 +1,69 @@
+<section
+  id="situacion"
+  [class]="'panel hero-panel sev-' + resumenSeveridad().severidad"
+  aria-labelledby="situacion-title"
+>
+  @if (avisos(); as datos) {
+    @if (totalAvisos() > 0) {
+      <header class="alert-hero">
+        <div class="alert-copy">
+          <div class="alert-tags">
+            <span class="kicker">Aviso oficial de SENAMHI</span>
+            <span class="hero-badge">
+              <span class="hero-dot" aria-hidden="true"></span>
+              {{ resumenSeveridad().etiqueta }}
+            </span>
+          </div>
+          <h2 id="situacion-title">{{ titular() }}</h2>
+          <p class="hero-sub">
+            {{ subtitular() }}
+            <span class="updated">· Actualizado {{ fechaConsulta(datos.procedencia.consultado_en) }} (hora de Perú)</span>
+          </p>
+        </div>
+        <button type="button" class="btn-quehacer" (click)="abrirQueHacer()">
+          ¿Qué hacer? <span aria-hidden="true">→</span>
+        </button>
+      </header>
+
+      <dialog
+        #dialogoQueHacer
+        class="quehacer-dialog"
+        aria-labelledby="quehacer-title"
+        (click)="cerrarSiFondo($event)"
+      >
+        <div class="dialog-head">
+          <h2 id="quehacer-title">¿Qué hacer?</h2>
+          <button type="button" class="dialog-close" aria-label="Cerrar" (click)="cerrarQueHacer()">×</button>
+        </div>
+        <p class="dialog-note">
+          Recomendaciones oficiales de SENAMHI para los avisos vigentes. Atalaya no las modifica.
+        </p>
+        <ol class="acciones-lista">
+          @for (accion of acciones(); track accion.texto) {
+            <li>
+              <p class="accion-texto">{{ accion.texto }}</p>
+              <p class="accion-meta">Recomendación de SENAMHI · {{ accion.contexto }}</p>
+            </li>
+          }
+        </ol>
+        <button type="button" class="dialog-ok" (click)="cerrarQueHacer()">Entendido</button>
+      </dialog>
+    } @else {
+      <p class="kicker">Avisos oficiales de SENAMHI</p>
+      <h2 id="situacion-title" class="hero-title-fallback">{{ titular() }}</h2>
+      <p class="updated">Consultado el {{ fechaConsulta(datos.procedencia.consultado_en) }} (hora de Perú)</p>
+      <p class="sin-avisos">
+        SENAMHI no tiene avisos publicados en este momento para lluvias, quebradas, ríos o tiempo.
+        Esto no significa que no pueda haber peligro: sigue la información oficial.
+      </p>
+    }
+  } @else if (error()) {
+    <h2 id="situacion-title" class="hero-title-fallback">No pudimos consultar los avisos oficiales</h2>
+    <p class="state-note error" role="alert">
+      La fuente de SENAMHI no respondió. Intenta de nuevo en unos minutos y consulta los canales oficiales de SENAMHI.
+    </p>
+  } @else {
+    <h2 id="situacion-title" class="hero-title-fallback">Consultando los avisos oficiales de SENAMHI…</h2>
+    <p class="state-note" role="status">Cargando la situación actual.</p>
+  }
+</section>

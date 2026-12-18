@@ -66,11 +66,12 @@ El protocolo completo está en [COMUNICACION.md](COMUNICACION.md).
 
 ## Estado inicial recomendado
 
-Fase 0 activa. Bloqueadores conocidos:
+Fase 1 en curso con fundaciones locales de Fases 0-4. Bloqueadores conocidos:
 
 - Dominio: por definir.
 - VPS/proveedor: por definir.
 - Acceso SSH: no disponible.
 - Plataforma Git seleccionada: GitHub/GHCR.
+- Fuentes oficiales de datos: URL, acceso y licencias por confirmar.
 
 Estos valores no bloquean el desarrollo local ni el diseño de la Fase 0, pero sí el despliegue público HTTPS.

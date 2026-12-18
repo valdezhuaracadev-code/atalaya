@@ -1,0 +1,165 @@
+<section id="zonas" class="panel zonas-panel" aria-labelledby="zonas-title">
+  <div class="panel-heading">
+    <h2 id="zonas-title">Dónde está pasando</h2>
+    <p>
+      Lugares con avisos oficiales vigentes de SENAMHI. El nivel y su color son los publicados; el
+      rojo es el nivel más alto.
+    </p>
+  </div>
+
+  @if (zonas().length) {
+    <div class="zonas-resumen">
+      <span class="zonas-resumen-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+          <circle cx="12" cy="10" r="2.4" />
+        </svg>
+      </span>
+      <div class="zonas-resumen-texto">
+        <p><strong>{{ resumenAlcance() }}</strong></p>
+        <span class="zonas-resumen-ayuda">Abre un lugar para ver provincias y distritos.</span>
+      </div>
+    </div>
+
+    <ul class="zonas-grid">
+      @for (zona of zonas(); track zona.nombre) {
+        <li [class]="'zona sev-' + zona.severidad">
+          <div class="zona-cab">
+            <h3 class="zona-nombre">{{ zona.nombre }}</h3>
+            <span class="zona-nivel">{{ zona.nivel }}</span>
+          </div>
+          @if (zona.sinDepartamento) {
+            <p class="zona-lugares">
+              Avisos publicados sin departamento asignado
+              @if (zona.tipos) {
+                <span class="zona-sep" aria-hidden="true"> · </span>{{ zona.tipos }}
+              }
+            </p>
+          } @else if (zona.provinciasResumen) {
+            <p class="zona-lugares">
+              {{ zona.provinciasResumen }}
+              @if (zona.distritos.length) {
+                <span class="zona-sep" aria-hidden="true"> · </span>{{ zona.distritos.length }}
+                {{ zona.distritos.length === 1 ? 'distrito' : 'distritos' }}
+              }
+            </p>
+          } @else if (zona.tipos) {
+            <p class="zona-lugares">{{ zona.tipos }}</p>
+          }
+          <div class="zona-pie">
+            @if (zona.provincias.length || zona.distritos.length) {
+              <details class="zona-mas">
+                <summary>
+                  <span class="zona-cant">
+                    <strong>{{ zona.cantidad }}</strong>
+                    {{ zona.cantidad === 1 ? 'aviso' : 'avisos' }}
+                  </span>
+                  <span class="zona-toggle">Ver provincias y distritos</span>
+                </summary>
+                <div class="zona-detalle">
+                  @if (zona.provincias.length) {
+                    <p><strong>Provincias:</strong> {{ zona.provincias.join(' · ') }}</p>
+                  }
+                  @if (zona.distritos.length) {
+                    <p><strong>Distritos:</strong> {{ zona.distritos.join(' · ') }}</p>
+                  }
+                  <p><strong>Tipo de aviso:</strong> {{ zona.tipos }}</p>
+                </div>
+              </details>
+            } @else {
+              <p class="zona-cant">
+                <strong>{{ zona.cantidad }}</strong>
+                {{ zona.cantidad === 1 ? 'aviso' : 'avisos' }}
+              </p>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else if (error()) {
+    <p class="state-note error" role="alert">No se pudieron consultar las zonas afectadas.</p>
+  } @else if (avisos()) {
+    <p class="state-note">Sin avisos oficiales activos para mostrar por región.</p>
+  } @else {
+    <p class="state-note" role="status">Consultando zonas afectadas…</p>
+  }
+
+  @if (avisos()) {
+    <div class="familias-bloque">
+      <div class="familias-cab">
+        <h3>Avisos por tipo</h3>
+        <span>Totales publicados por SENAMHI</span>
+      </div>
+      <ul class="familias-resumen" aria-label="Resumen por tipo de aviso">
+        @for (item of familiasResumen(); track item.id) {
+          <li [class.inactiva]="item.estado !== 'ok' || item.total === 0">
+            <span class="familia-info">
+              <span class="familia-etiqueta">{{ item.etiqueta }}</span>
+              <span class="familia-desc">{{ item.descripcion }}</span>
+            </span>
+            <span class="familia-cifra">
+              <strong>{{ item.estado === 'ok' ? item.total : '—' }}</strong>
+              <span>{{ item.estado === 'ok' ? (item.total === 1 ? 'aviso' : 'avisos') : 'sin respuesta' }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <details class="detalle-avisos">
+      <summary>Ver detalle de los avisos</summary>
+      @for (familia of familiasConAvisos(); track familia.id) {
+        <div class="detalle-familia">
+          <h3>{{ familia.titulo }} <span class="conteo">({{ familia.total }})</span></h3>
+          @if (familia.avisos.length <= 12) {
+            <ul class="avisos-lista">
+              @for (aviso of familia.avisos; track aviso.id) {
+                <li class="aviso">
+                  <div class="aviso-cabecera">
+                    <span [class]="'nivel ' + nivelClase(aviso.nivel)">{{ aviso.nivel }}</span>
+                    <strong>{{ aviso.titulo }}</strong>
+                  </div>
+                  @if (aviso.ubicacion || aviso.fecha) {
+                    <p class="aviso-ubicacion">
+                      @if (aviso.ubicacion) {
+                        {{ aviso.ubicacion }}
+                      }
+                      @if (aviso.ubicacion && aviso.fecha) {
+                        <span aria-hidden="true"> · </span>
+                      }
+                      @if (aviso.fecha) {
+                        {{ fechaLegible(aviso.fecha) }}
+                      }
+                    </p>
+                  }
+                  @if (aviso.detalle) {
+                    <p class="aviso-peligro">{{ aviso.detalle }}</p>
+                  }
+                  @if (aviso.recomendacion) {
+                    <p class="aviso-accion"><strong>Qué hacer:</strong> {{ aviso.recomendacion }}</p>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            @if (detallePrincipal(familia)) {
+              <p class="agrupado-detalle">{{ detallePrincipal(familia) }}</p>
+            }
+            <p class="agrupado-nota">
+              Son {{ familia.total }} avisos en {{ gruposDepartamento(familia).length }} regiones.
+              Toca una zona en el mapa para ver el detalle.
+            </p>
+            <ul class="grupos-lista">
+              @for (grupo of gruposDepartamento(familia); track grupo.nombre) {
+                <li>
+                  <strong>{{ grupo.nombre }}</strong>
+                  <span>{{ grupo.cantidad }} {{ grupo.cantidad === 1 ? 'aviso' : 'avisos' }} · {{ grupo.niveles.join(', ') }}</span>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </details>
+  }
+</section>

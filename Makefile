@@ -1,4 +1,4 @@
-.PHONY: arrancar parar probar validar-endpoints lint
+.PHONY: arrancar parar probar validar-endpoints validar-agentes lint
 
 arrancar:
 	docker compose up --build

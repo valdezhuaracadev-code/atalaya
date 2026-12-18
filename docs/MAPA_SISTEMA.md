@@ -47,6 +47,10 @@ flowchart LR
 | NASA IMERG | Pendiente | Pendiente | Pendiente | Sin validar |
 | CHIRPS | Pendiente | Pendiente | Pendiente | Sin validar |
 | CDC-MINSA | Pendiente de formato/acceso | Pendiente | Pendiente | Sin validar |
+| OpenStreetMap (mapa base) | Teselas públicas HTTPS | En vivo al usar el mapa | ODbL con atribución | Integrado como mapa base de contexto (sin datos FEN) |
+| Open-Meteo | API pública HTTPS | Snapshot manual | CC BY 4.0 | Integrado como modelo internacional no oficial |
+| SENAMHI Avisos Hidrológicos (WFS) | GeoServer WFS público | En vivo con caché breve | Por confirmar | Integrado como capa oficial de avisos |
+| NOAA GFS (NOMADS) | CGI NOMADS | Pendiente | Dominio público (NOAA) | Validado; conector GRIB pendiente |
 
 ## Entornos
 

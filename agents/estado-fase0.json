@@ -1,7 +1,7 @@
 {
   "fase": "Fase 0",
   "plataforma": "GitHub/GHCR",
-  "actualizado_en": "2026-12-17",
+  "actualizado_en": "2026-12-18",
   "agentes": [
     {
       "id": "orquestador",
@@ -21,14 +21,14 @@
       "id": "datos-ingesta",
       "responsabilidad": "Validación de endpoints y fuentes",
       "estado": "validado",
-      "ultimo_handoff": "DAT-001",
+      "ultimo_handoff": "DAT-003",
       "bloqueo": "URLs reales y licencias por confirmar"
     },
     {
       "id": "backend",
       "responsabilidad": "FastAPI, API y dominios",
       "estado": "implementado",
-      "ultimo_handoff": "API-002",
+      "ultimo_handoff": "API-010",
       "bloqueo": null
     },
     {
@@ -49,7 +49,7 @@
       "id": "frontend",
       "responsabilidad": "Angular, MapLibre y UI",
       "estado": "implementado",
-      "ultimo_handoff": "WEB-001",
+      "ultimo_handoff": "WEB-016",
       "bloqueo": null
     },
     {
@@ -154,6 +154,206 @@
       "entregable": "Pruebas de Compose, Caddy y estado de agentes",
       "estado": "cerrado",
       "archivos": ["scripts/tests/test_phase0_config.py", ".github/workflows/phase0-validation.yml"]
+    },
+    {
+      "id": "WEB-002",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Rediseño completo del frontend en paneles standalone con design system",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/styles.css", "web/angular-app/src/app/app.html", "web/angular-app/src/app/resumen-cards.ts", "web/angular-app/src/app/lluvia-panel.ts", "web/angular-app/src/app/umbrales-panel.ts", "web/angular-app/src/app/activos-panel.ts"]
+    },
+    {
+      "id": "API-003",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "Endpoint /fase1/sigrid/demo con fixture sintético explícito y prueba",
+      "estado": "cerrado",
+      "archivos": ["api/app/phase1.py", "api/app/main.py", "tests/test_api.py"]
+    },
+    {
+      "id": "WEB-003",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Mapa MapLibre con mapa base OSM, capa demo SIGRID y medición de distancia",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/mapa-panel.ts", "web/angular-app/src/app/mapa-panel.html", "web/angular-app/src/app/mapa-panel.spec.ts", "web/angular-app/public/maplibre/maplibre-gl-worker.js", "docs/DECISIONES.md", "docs/VERSIONES.md"]
+    },
+    {
+      "id": "DAT-002",
+      "de": "datos-ingesta",
+      "para": ["backend", "frontend", "qa-rendimiento"],
+      "entregable": "Conector Open-Meteo con snapshot, procedencia y fuentes.csv validado",
+      "estado": "cerrado",
+      "archivos": ["scripts/ingesta_open_meteo.py", "scripts/tests/test_ingesta_open_meteo.py", "data/phase2/real/open_meteo_lluvia.json", "data/fuentes.csv"]
+    },
+    {
+      "id": "API-004",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "GET /fase2/lluvia/real con procedencia y 503 explícito; rutas de datos en Docker",
+      "estado": "cerrado",
+      "archivos": ["api/app/phase2.py", "api/app/rutas_datos.py", "api/Dockerfile", "tests/test_api.py"]
+    },
+    {
+      "id": "WEB-004",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Bloque de snapshot real en el panel de lluvia",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/lluvia-panel.html", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/app/app.spec.ts"]
+    },
+    {
+      "id": "API-005",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "WFS oficial SENAMHI con caché breve, procedencia y 503 controlado",
+      "estado": "cerrado",
+      "archivos": ["api/app/phase1.py", "tests/test_api.py", "data/fuentes.csv"]
+    },
+    {
+      "id": "WEB-005",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Capa oficial SENAMHI en el mapa con popup de solo texto y leyenda",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/mapa-panel.ts", "web/angular-app/src/app/mapa-panel.html", "web/angular-app/src/app/mapa-panel.css", "web/angular-app/src/styles.css", "web/angular-app/src/app/mapa-panel.spec.ts"]
+    },
+    {
+      "id": "WEB-006",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Rediseño alerta-primero: panel de situación oficial con acciones, mapa con avisos automáticos y retiro de KPIs ficticios",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/situacion-panel.ts", "web/angular-app/src/app/situacion-panel.html", "web/angular-app/src/app/situacion-panel.css", "web/angular-app/src/app/app.html", "web/angular-app/src/app/app.ts", "web/angular-app/src/app/mapa-panel.ts", "web/angular-app/src/app/app.spec.ts", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "API-006",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "Avisos SENAMHI de cuatro familias normalizados (nivel sin duplicar, departamento) y prueba de normalización",
+      "estado": "cerrado",
+      "archivos": ["api/app/phase1.py", "tests/test_api.py"]
+    },
+    {
+      "id": "WEB-007",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Rediseño ciudadano: titular llano, Qué hacer y Dónde, lluvia de referencia, detalles técnicos plegados y retiro total de datos demo de la UI",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/situacion-panel.ts", "web/angular-app/src/app/situacion-panel.html", "web/angular-app/src/app/situacion-panel.css", "web/angular-app/src/app/formato.ts", "web/angular-app/src/app/lluvia-panel.ts", "web/angular-app/src/app/lluvia-panel.html", "web/angular-app/src/app/lluvia-panel.css", "web/angular-app/src/app/mapa-panel.ts", "web/angular-app/src/app/mapa-panel.html", "web/angular-app/src/app/mapa-panel.css", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/app/app.ts", "web/angular-app/src/app/app.html", "web/angular-app/src/app/app.css", "web/angular-app/src/app/app.spec.ts", "web/angular-app/src/app/mapa-panel.spec.ts", "web/angular-app/src/styles.css", "web/angular-app/src/index.html", "docs/DECISIONES.md", "docs/DEMO.md", "README.md"]
+    },
+    {
+      "id": "API-007",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "Normalización de provincia y distrito en avisos SENAMHI",
+      "estado": "cerrado",
+      "archivos": ["api/app/phase1.py", "tests/test_api.py"]
+    },
+    {
+      "id": "WEB-008",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Portada de alerta visible con nivel, botón ¿Qué hacer? en diálogo, zonas por severidad con provincias/distritos y mapa coloreado por nivel",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/niveles.ts", "web/angular-app/src/app/situacion-panel.ts", "web/angular-app/src/app/situacion-panel.html", "web/angular-app/src/app/situacion-panel.css", "web/angular-app/src/app/mapa-panel.ts", "web/angular-app/src/app/mapa-panel.html", "web/angular-app/src/app/mapa-panel.spec.ts", "web/angular-app/src/app/app.spec.ts", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/styles.css", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "WEB-009",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Portada infográfica: cabecera compacta, alerta breve, mapa inmediato y zonas en tarjetas visuales por severidad",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/zonas-panel.ts", "web/angular-app/src/app/zonas-panel.html", "web/angular-app/src/app/zonas-panel.css", "web/angular-app/src/app/situacion-panel.ts", "web/angular-app/src/app/situacion-panel.html", "web/angular-app/src/app/situacion-panel.css", "web/angular-app/src/app/app.ts", "web/angular-app/src/app/app.html", "web/angular-app/src/app/app.css", "web/angular-app/src/app/mapa-panel.html", "web/angular-app/src/app/mapa-panel.css", "web/angular-app/src/app/mapa-panel.spec.ts", "web/angular-app/src/app/app.spec.ts", "web/angular-app/src/styles.css", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "API-008",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "Infografía PNG 1080x1350 con Pillow desde avisos oficiales SENAMHI por tema y ámbito, más opciones y sugerencia",
+      "estado": "cerrado",
+      "archivos": ["api/app/infografia.py", "api/app/phase1.py", "api/requirements.txt", "api/app/recursos/fuentes/DejaVuSans.ttf", "api/app/recursos/fuentes/DejaVuSans-Bold.ttf", "api/app/recursos/fuentes/LICENSE_DEJAVU", "tests/test_api.py", "docs/VERSIONES.md", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "WEB-010",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Panel de infografía para redes con selección de tema y ámbito, vista previa PNG, descarga y compartir",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/infografia-panel.ts", "web/angular-app/src/app/infografia-panel.html", "web/angular-app/src/app/infografia-panel.css", "web/angular-app/src/app/infografia-panel.spec.ts", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/app/app.ts", "web/angular-app/src/app/app.html", "web/angular-app/src/app/app.spec.ts", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "WEB-011",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Rediseño animado del panel de lluvia: respuesta directa, cifras de resumen y gráfico de barras por día con nube y gotas animadas",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/lluvia-panel.ts", "web/angular-app/src/app/lluvia-panel.html", "web/angular-app/src/app/lluvia-panel.css", "web/angular-app/src/app/lluvia-panel.spec.ts", "web/angular-app/src/app/formato.ts", "web/angular-app/src/styles.css", "web/angular-app/src/app/app.spec.ts", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "WEB-012",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Rediseño amigable del panel Dónde está pasando: resumen de alcance, tarjetas calmas por lugar con detalle desplegable y avisos por tipo compactos",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/zonas-panel.ts", "web/angular-app/src/app/zonas-panel.html", "web/angular-app/src/app/zonas-panel.css", "web/angular-app/src/styles.css", "web/angular-app/src/app/app.spec.ts", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "WEB-013",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Punto de consulta visible en el panel de lluvia (lugar del snapshot o coordenadas legibles) y metadato lugar en la ingesta Open-Meteo",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/lluvia-panel.ts", "web/angular-app/src/app/lluvia-panel.html", "web/angular-app/src/app/lluvia-panel.spec.ts", "web/angular-app/src/app/formato.ts", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/app/app.spec.ts", "web/angular-app/src/styles.css", "api/app/phase2.py", "scripts/ingesta_open_meteo.py", "data/phase2/real/open_meteo_lluvia.json", "tests/test_api.py", "scripts/tests/test_ingesta_open_meteo.py", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "API-009",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "Consulta de lluvia por punto o lugar en vivo (Open-Meteo) con geocodificación de Perú, caché de 10 minutos, procedencia no oficial y errores explícitos; módulo compartido api/app/open_meteo.py",
+      "estado": "cerrado",
+      "archivos": ["api/app/open_meteo.py", "api/app/phase2.py", "scripts/ingesta_open_meteo.py", "tests/test_api.py"]
+    },
+    {
+      "id": "WEB-014",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Buscador de ciudad/distrito y botón Usar mi ubicación en el panel de lluvia, con estado de consulta y errores legibles",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/lluvia-panel.ts", "web/angular-app/src/app/lluvia-panel.html", "web/angular-app/src/app/lluvia-panel.spec.ts", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/app/app.ts", "web/angular-app/src/app/app.html", "web/angular-app/src/app/app.spec.ts", "web/angular-app/src/styles.css", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "API-010",
+      "de": "backend",
+      "para": ["frontend", "qa-rendimiento"],
+      "entregable": "Máscara experimental de agua Sentinel-1 RTC (script reproducible con procedencia) y endpoint GET /fase2/satelite/sentinel1/agua",
+      "estado": "cerrado",
+      "archivos": ["scripts/ingesta_sentinel1_agua.py", "data/phase2/real/sentinel1_agua_piura.geojson", "api/app/phase2.py", "tests/test_api.py", "data/fuentes.csv"]
+    },
+    {
+      "id": "WEB-015",
+      "de": "frontend",
+      "para": ["orquestador", "qa-rendimiento"],
+      "entregable": "Capa opcional Agua satelital en el mapa con carga diferida, encuadre automático, leyenda y atribución; nunca presentada como alerta",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/mapa-panel.ts", "web/angular-app/src/app/mapa-panel.html", "web/angular-app/src/app/mapa-panel.spec.ts", "web/angular-app/src/app/api.service.ts", "web/angular-app/src/app/app.ts", "web/angular-app/src/app/app.html", "web/angular-app/src/app/app.spec.ts", "docs/DECISIONES.md", "docs/DEMO.md"]
+    },
+    {
+      "id": "DAT-003",
+      "de": "datos-ingesta",
+      "para": ["orquestador", "backend"],
+      "entregable": "Sondeo de acceso anónimo a Copernicus CDSE, ASF, NASA CMR-STAC, USGS LandsatLook e INPE; endpoints verificados registrados en data/fuentes.csv y límites de credenciales documentados",
+      "estado": "cerrado",
+      "archivos": ["data/fuentes.csv", "docs/DECISIONES.md"]
+    },
+    {
+      "id": "WEB-016",
+      "de": "frontend",
+      "para": ["orquestador"],
+      "entregable": "Mensaje de valor dentro de la app: lema en la cabecera, franja de confianza al pie, sección Acerca de con qué hace y qué no hace, y metadatos sociales; pitch y guion de demo en docs/PITCH.md",
+      "estado": "cerrado",
+      "archivos": ["web/angular-app/src/app/app.html", "web/angular-app/src/app/app.css", "web/angular-app/src/index.html", "web/angular-app/src/app/app.spec.ts", "docs/PITCH.md", "docs/DEMO.md", "README.md"]
     }
   ]
 }
