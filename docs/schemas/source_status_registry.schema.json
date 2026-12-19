@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "sources", "disclaimer"],
+  "properties": {
+    "registry_version": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "status", "access", "url_configured", "format_validated", "license_validated", "contacted", "reason"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["confirmacion_acceso_pendiente", "sin_validar", "validada"]},
+          "access": {"type": "string"},
+          "url_configured": {"type": "boolean"},
+          "format_validated": {"type": "boolean"},
+          "license_validated": {"type": "boolean"},
+          "contacted": {"type": "boolean"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "disclaimer": {"type": "string"}
+  }
+}

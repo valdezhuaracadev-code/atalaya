@@ -32,9 +32,8 @@ class EmailAlertAdapter:
         raise AdapterDisabledError("Email alert adapter is disabled; no provider is configured")
 
 
-@dataclass(frozen=True)
 class TelegramAlertAdapter:
-    enabled: bool = False
+    enabled = False
 
     def send(self, message: AlertMessage) -> None:
         raise AdapterDisabledError("Telegram alert adapter is disabled; no provider is configured")

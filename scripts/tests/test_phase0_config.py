@@ -31,6 +31,11 @@ class Phase0ConfigTests(unittest.TestCase):
         self.assertIn("uri strip_prefix /api", caddyfile)
         self.assertIn("reverse_proxy api:8000", caddyfile)
 
+    def test_caddy_raster_route_proxies_api(self):
+        caddyfile = CADDYFILE.read_text(encoding="utf-8")
+        self.assertIn("handle /raster/* {", caddyfile)
+        self.assertIn("reverse_proxy api:8000", caddyfile)
+
     def test_compose_declares_phase0_runtime_services(self):
         compose = COMPOSE.read_text(encoding="utf-8")
 

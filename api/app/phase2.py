@@ -1,4 +1,5 @@
 import json
+import csv
 import importlib.util
 from pathlib import Path
 from typing import AsyncIterator
@@ -21,11 +22,55 @@ from .rules import Action, RuleEvaluation, Threshold, evaluate_thresholds
 router = APIRouter(prefix="/fase2", tags=["fase2"])
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "phase2"
+CHIRPS_WINDOWS_FILE = DATA_DIR.parent / "chirps_climateserv_windows.csv"
 
 
 def _read_json(name: str) -> dict:
     with (DATA_DIR / name).open("r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+@router.get("/chirps/ventanas")
+def chirps_ventanas() -> dict:
+    if not CHIRPS_WINDOWS_FILE.is_file():
+        raise HTTPException(status_code=503, detail="Acumulados CHIRPS no disponibles")
+    with CHIRPS_WINDOWS_FILE.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    return {
+        "source": "ClimateSERV CHIRPS datatype 0",
+        "source_type": "historical",
+        "units": "mm",
+        "data": rows,
+        "aviso": "Acumulados calculados a partir de granules diarios; no es pronóstico.",
+    }
+
+
+@router.get("/chirps/evaluar")
+def chirps_evaluar() -> dict:
+    if not CHIRPS_WINDOWS_FILE.is_file():
+        raise HTTPException(status_code=503, detail="Acumulados CHIRPS no disponibles")
+    with CHIRPS_WINDOWS_FILE.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    by_window = {row["window"]: float(row["sum_raw_values"]) for row in rows}
+    metrics = {
+        "chirps_24h_mm": by_window.get("24h"),
+        "chirps_72h_mm": by_window.get("72h"),
+        "lluvia_acumulada_10_dias_mm": by_window.get("10d"),
+    }
+    config = _read_json("umbrales_acciones_demo.json")
+    thresholds = [Threshold(**item) for item in config["thresholds"]]
+    evaluations = evaluate_thresholds(
+        {key: value for key, value in metrics.items() if value is not None},
+        thresholds,
+    )
+    return {
+        "source": "ClimateSERV CHIRPS datatype 0",
+        "source_type": "historical",
+        "units": "mm",
+        "metrics": metrics,
+        "evaluations": [evaluation.model_dump() for evaluation in evaluations],
+        "aviso": "Evaluación histórica demo; no es alerta oficial ni pronóstico.",
+    }
 
 
 class FuenteRegistryResponse(BaseModel):

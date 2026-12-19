@@ -8,3 +8,11 @@ node_modules/
 dist/
 *.pyc
 endpoint_validation.csv
+source_probe.csv
+data/raw/
+data/raw-source-test/
+data/raw-official-test/
+official_source_probe.csv
+data/normalized/
+sigrid.txt
+data/raw-official-test/

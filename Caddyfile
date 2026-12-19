@@ -6,6 +6,10 @@
 		reverse_proxy api:8000
 	}
 
+	handle /raster/* {
+		reverse_proxy api:8000
+	}
+
 	handle {
 		reverse_proxy web:80
 	}

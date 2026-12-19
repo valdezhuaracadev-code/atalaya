@@ -47,3 +47,19 @@ scripts/phase4/restore-encrypted.sh
 
 No declare éxito hasta que el ejercicio haya finalizado y haya evidencia
 verificable. Hasta entonces, no existe una garantía de recuperación probada.
+
+## Prueba automatizada local con Docker
+
+Con Docker y GnuPG disponibles, la prueba aislada puede ejecutarse desde la raíz
+del repositorio:
+
+```sh
+scripts/phase4/test-restore-docker.sh
+```
+
+La prueba crea contenedores PostgreSQL temporales, genera datos ficticios,
+exporta y cifra un respaldo, lo restaura en el contenedor objetivo y verifica
+una fila esperada. Solo registre éxito si el script termina con el mensaje
+“Encrypted Docker backup restore succeeded”. La limpieza automática elimina
+los contenedores y archivos temporales. Esta prueba valida el flujo local y no
+reemplaza una restauración contra infraestructura ni política de recuperación.

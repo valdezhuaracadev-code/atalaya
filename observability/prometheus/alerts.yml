@@ -1,0 +1,38 @@
+groups:
+  - name: atalaya-foundations
+    rules:
+      - alert: AtalayaAPIDown
+        expr: up{job="atalaya-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Atalaya API scrape target is down"
+          description: "Prometheus cannot scrape the Atalaya API metrics endpoint."
+
+      - alert: AtalayaSourceNotValidated
+        expr: atalaya_source_status{state!="validada"} == 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Atalaya source foundation is not validated"
+          description: "Source {{ $labels.source }} is in state {{ $labels.state }}."
+
+      - alert: AtalayaSourceValidationJobNotHealthy
+        expr: atalaya_job_status{job="source-validation"} != 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Atalaya source-validation job is not healthy"
+          description: "The source-validation foundation job is unknown or not healthy."
+
+      - alert: AtalayaSourceValidationJobStale
+        expr: atalaya_job_last_success_timestamp_seconds{job="source-validation"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Atalaya source-validation job has no recorded success"
+          description: "No successful source-validation run timestamp is recorded."

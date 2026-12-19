@@ -20,8 +20,13 @@ de seguridad. Los adaptadores están deshabilitados y no realizan llamadas.
 k6 no tiene objetivo por defecto. Proporcione solo un entorno autorizado:
 
 ```sh
-k6 run -e BASE_URL='https://entorno-autorizado.example' tests/performance/phase4-smoke.js
+BASE_URL='https://entorno-autorizado.example' \
+tests/performance/run-phase4-smoke.sh
 ```
+
+El wrapper usa k6 instalado o, si no está disponible, el contenedor
+`grafana/k6:latest`. No inicia ni aprueba un destino; `BASE_URL` debe señalar
+un entorno autorizado.
 
 Umbrales iniciales: tasa de error HTTP <1%, p95 <500 ms y checks >99%.
 Los resultados deben revisarse; un script exitoso no constituye autorización ni

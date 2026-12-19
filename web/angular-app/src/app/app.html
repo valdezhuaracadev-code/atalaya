@@ -13,6 +13,7 @@
     <a href="#tablero">Tablero</a>
     <a href="#lluvia">Lluvia 10 días</a>
     <a href="#umbrales">Umbrales y acciones</a>
+    <a href="#chirps">CHIRPS históricos</a>
     <a href="#mapa">Mapa</a>
     <a href="#activos">Activos</a>
   </nav>
@@ -143,18 +144,57 @@
       }
     </section>
 
+    <section id="chirps" aria-labelledby="chirps-title">
+      <div class="section-heading">
+        <h2 id="chirps-title">Acumulados CHIRPS históricos</h2>
+        <p>Datos obtenidos mediante ClimateSERV CHIRPS datatype 0 para una ventana demostrativa.</p>
+      </div>
+      @if (chirps(); as chirpsData) {
+        <p>{{ chirpsData.aviso }}</p>
+        <p><strong>Fuente:</strong> {{ chirpsData.source }} · <strong>Tipo:</strong> {{ chirpsData.source_type }} · <strong>Unidad:</strong> {{ chirpsData.units }}</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Acumulados CHIRPS históricos por ventana</caption>
+            <thead><tr><th>Ventana</th><th>Inicio</th><th>Fin</th><th>Granules</th><th>Suma (mm)</th></tr></thead>
+            <tbody>
+              @for (row of chirpsData.data; track row.window) {
+                <tr><td>{{ row.window }}</td><td>{{ row.start }}</td><td>{{ row.end }}</td><td>{{ row.granules }}</td><td>{{ row.sum_raw_values }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (chirpsEvaluation(); as evaluation) {
+          <p><strong>Evaluación histórica demo:</strong> {{ evaluation.aviso }}</p>
+          <ul>
+            @for (rule of evaluation.evaluations; track rule.rule_id) {
+              <li>{{ rule.rule_id }} — {{ rule.disposition }} (valor: {{ rule.actual_value ?? 'sin dato' }} mm)</li>
+            }
+          </ul>
+        }
+      } @else if (chirpsError()) {
+        <p role="alert">No fue posible cargar los acumulados CHIRPS.</p>
+      } @else {
+        <p role="status">Cargando acumulados CHIRPS…</p>
+      }
+    </section>
+
     <section id="mapa" aria-labelledby="map-title">
       <div class="section-heading">
-        <h2 id="map-title">Mapa</h2>
-        <p>Visualización inicial sin integración cartográfica.</p>
+        <h2 id="map-title">Mapa ráster NOAA OISST</h2>
+        <p>Capa internacional experimental sobre ventanas SST locales. No es alerta ni dato oficial peruano.</p>
       </div>
-      <div class="map-placeholder" role="img" aria-label="Mapa demostrativo sin datos geográficos reales">
-        <div>
-          <strong>Mapa no integrado</strong>
-          <p>Se reserva este espacio para MapLibre. No se muestran ubicaciones reales.</p>
-          <p class="source">Fuente: capas ficticias de interfaz · Vigencia: 17 dic 2026</p>
-        </div>
+      <label for="noaa-window">Ventana NOAA SST:</label>
+      <select id="noaa-window" [value]="noaaWindow()" (change)="setNoaaWindow($any($event.target).value)">
+        <option value="24h">24 h</option>
+        <option value="72h">72 h</option>
+        <option value="10d">10 días</option>
+      </select>
+      <div id="noaa-map" class="noaa-map" role="img" aria-label="Mapa de temperatura superficial del mar NOAA OISST">
       </div>
+      @if (mapError()) {
+        <p role="alert">No fue posible inicializar MapLibre en este entorno.</p>
+      }
+      <p class="source">Fuente: NOAA OISST (internacional) · Ventanas: medias SST 24 h, 72 h y 10 d · Vigencia del extracto: 1-10 ene 2025 · No son acumulados de lluvia</p>
     </section>
 
     <section id="activos" aria-labelledby="assets-title">

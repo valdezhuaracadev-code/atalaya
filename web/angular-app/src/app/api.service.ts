@@ -47,6 +47,40 @@ export interface ThresholdDemoResponse {
   actions: ActionDemo[];
 }
 
+export interface ChirpsWindow {
+  window: string;
+  start: string;
+  end: string;
+  job_id: string;
+  granules: string;
+  sum_raw_values: string;
+}
+
+export interface ChirpsWindowsResponse {
+  source: string;
+  source_type: string;
+  units: string;
+  data: ChirpsWindow[];
+  aviso: string;
+}
+
+export interface ChirpsEvaluation {
+  rule_id: string;
+  matched: boolean;
+  action_id: string | null;
+  actual_value: number | null;
+  disposition: string;
+}
+
+export interface ChirpsEvaluationResponse {
+  source: string;
+  source_type: string;
+  units: string;
+  metrics: Record<string, number>;
+  evaluations: ChirpsEvaluation[];
+  aviso: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
@@ -65,5 +99,13 @@ export class ApiService {
 
   umbralesDemo() {
     return this.http.get<ThresholdDemoResponse>('/api/fase2/umbrales');
+  }
+
+  chirpsWindows() {
+    return this.http.get<ChirpsWindowsResponse>('/api/fase2/chirps/ventanas');
+  }
+
+  chirpsEvaluation() {
+    return this.http.get<ChirpsEvaluationResponse>('/api/fase2/chirps/evaluar');
   }
 }

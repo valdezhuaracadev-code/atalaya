@@ -32,3 +32,12 @@ Marque únicamente con evidencia. Estado inicial: pendiente/no evaluado.
 ## Evidencia
 
 Complete por ítem: responsable, fecha, comando/evidencia, hallazgo y excepción.
+
+| Área/ítem | Responsable | Fecha | Evidencia/comando | Estado | Hallazgo/excepción |
+|---|---|---|---|---|---|
+| Scripts Phase 4 sintaxis | Pendiente (Operaciones) | Pendiente | `bash -n scripts/phase4/*.sh tests/performance/run-phase4-smoke.sh` | No evaluado | Completar tras ejecución |
+| Backup cifrado | Pendiente (Operaciones) | Pendiente | `scripts/phase4/test-restore-docker.sh` | No probado en infraestructura real | Prueba local requiere Docker; no declara recuperación real |
+| Restauración cifrada | Pendiente (Operaciones/QA) | Pendiente | salida verificable de `test-restore-docker.sh` | Pendiente | Marcar aprobado solo con conteo/lectura verificables |
+| Adaptadores deshabilitados | Pendiente (QA) | Pendiente | `pytest -q tests/test_phase4_foundations.py` | Pendiente | Sin proveedores ni llamadas reales |
+| Smoke k6 | Pendiente (QA) | Pendiente | `BASE_URL=<entorno autorizado> tests/performance/run-phase4-smoke.sh` | Pendiente | No ejecutar contra destino no autorizado |
+| Docker disponible | Pendiente (DevOps) | Pendiente | `docker info` | Pendiente | Registrar versión/daemon local |

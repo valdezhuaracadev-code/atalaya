@@ -1,0 +1,47 @@
+{
+  "source": "data\\raw-official-test\\noaa-oisst\\noaa-peru-10d.nc",
+  "count_bands": 10,
+  "bounds": [
+    -82.0,
+    -18.0,
+    -67.75,
+    -2.75
+  ],
+  "crs": "EPSG:4326",
+  "transform": [
+    0.25,
+    0.0,
+    -82.0,
+    0.0,
+    -0.25,
+    -2.75
+  ],
+  "windows": {
+    "24h": {
+      "days": 1,
+      "valid_cells": 1094,
+      "mean_celsius": 21.9944053524373,
+      "min_celsius": 16.34000015258789,
+      "max_celsius": 27.01999855041504
+    },
+    "72h": {
+      "days": 3,
+      "valid_cells": 1094,
+      "mean_celsius": 22.058271877653784,
+      "min_celsius": 16.456666310628254,
+      "max_celsius": 27.18999989827474
+    },
+    "10d": {
+      "days": 10,
+      "valid_cells": 1094,
+      "mean_celsius": 22.005089138107717,
+      "min_celsius": 16.97899932861328,
+      "max_celsius": 27.09599914550781
+    }
+  },
+  "outputs": {
+    "24h": "data\\cogs\\noaa-windows\\noaa-sst-24h.cog.tif",
+    "72h": "data\\cogs\\noaa-windows\\noaa-sst-72h.cog.tif",
+    "10d": "data\\cogs\\noaa-windows\\noaa-sst-10d.cog.tif"
+  }
+}

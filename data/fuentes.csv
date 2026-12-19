@@ -1,8 +1,8 @@
 fuente,tipo,url,metodo,licencia
-ENFEN/IMARPE,oficial,,,
-SENAMHI,oficial,,,
-CENEPRED/SIGRID,oficial,,,
-NOAA OISST,internacional,,,
-NASA IMERG,internacional,,,
-CHIRPS,internacional,,,
-CDC-MINSA,oficial,,,
+ENFEN/IMARPE,oficial,https://www.imarpe.gob.pe/nino/,GET,pendiente_validar
+SENAMHI,oficial,https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos,GET,pendiente_validar
+CENEPRED/SIGRID,oficial,https://sigrid.cenepred.gob.pe/sigridv3/,GET,pendiente_validar
+NOAA OISST,internacional,https://www.ncei.noaa.gov/erddap/griddap/ncdc_oisst_v2_avhrr_by_time_zlev_lat_lon.html,GET,pendiente_validar
+NASA IMERG,internacional,https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/GPM_3IMERGDE.07/,HTTPS/Earthdata Login,pendiente_validar
+CHIRPS,internacional,https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/,GET,pendiente_validar
+CDC-MINSA,oficial,https://app7.dge.gob.pe/maps2/shiny_metaxenicas_web/,GET,pendiente_validar
