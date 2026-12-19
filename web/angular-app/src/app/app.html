@@ -26,6 +26,18 @@
     </nav>
   </header>
 
+<<<<<<< HEAD
+  <nav aria-label="Secciones principales">
+    <a href="#tablero">Tablero</a>
+    <a href="#lluvia">Lluvia 10 días</a>
+    <a href="#umbrales">Umbrales y acciones</a>
+    <a href="#chirps">CHIRPS históricos</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#activos">Activos</a>
+  </nav>
+
+=======
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
   <main id="contenido">
     <app-situacion-panel [avisos]="avisos()" [error]="avisosError()" />
     <app-mapa-panel
@@ -87,7 +99,114 @@
           <dd>© OpenStreetMap contributors</dd>
         </dl>
       </div>
+<<<<<<< HEAD
+      @if (umbrales(); as config) {
+        <div class="data-provenance">
+          <span><strong>Fuente:</strong> fixture local sintético de umbrales y acciones</span>
+          <span><strong>Vigencia:</strong> no declarada en el contrato demo</span>
+        </div>
+        <p>{{ config.aviso }}</p>
+        <div class="threshold-list">
+          @for (threshold of config.thresholds; track threshold.id) {
+            <article>
+              <h3>{{ threshold.id }}</h3>
+              <dl>
+                <dt>Métrica</dt><dd>{{ threshold.metric }}</dd>
+                <dt>Condición</dt><dd>{{ threshold.operator }} {{ threshold.value }}</dd>
+                <dt>Estado</dt><dd>{{ threshold.enabled ? 'Habilitado (demo)' : 'Deshabilitado (demo)' }}</dd>
+                <dt>Acción asociada</dt><dd>{{ threshold.action_id }}</dd>
+              </dl>
+            </article>
+          }
+        </div>
+        <h3>Acciones disponibles</h3>
+        <ul>
+          @for (action of config.actions; track action.id) {
+            <li><strong>{{ action.label }}</strong> — {{ action.severity }} ({{ action.id }})</li>
+          }
+        </ul>
+      } @else if (umbralesError()) {
+        <p role="alert">No fue posible cargar el conjunto sintético de umbrales.</p>
+      } @else {
+        <p role="status">Cargando umbrales sintéticos…</p>
+      }
+    </section>
+
+    <section id="chirps" aria-labelledby="chirps-title">
+      <div class="section-heading">
+        <h2 id="chirps-title">Acumulados CHIRPS históricos</h2>
+        <p>Datos obtenidos mediante ClimateSERV CHIRPS datatype 0 para una ventana demostrativa.</p>
+      </div>
+      @if (chirps(); as chirpsData) {
+        <p>{{ chirpsData.aviso }}</p>
+        <p><strong>Fuente:</strong> {{ chirpsData.source }} · <strong>Tipo:</strong> {{ chirpsData.source_type }} · <strong>Unidad:</strong> {{ chirpsData.units }}</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Acumulados CHIRPS históricos por ventana</caption>
+            <thead><tr><th>Ventana</th><th>Inicio</th><th>Fin</th><th>Granules</th><th>Suma (mm)</th></tr></thead>
+            <tbody>
+              @for (row of chirpsData.data; track row.window) {
+                <tr><td>{{ row.window }}</td><td>{{ row.start }}</td><td>{{ row.end }}</td><td>{{ row.granules }}</td><td>{{ row.sum_raw_values }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (chirpsEvaluation(); as evaluation) {
+          <p><strong>Evaluación histórica demo:</strong> {{ evaluation.aviso }}</p>
+          <ul>
+            @for (rule of evaluation.evaluations; track rule.rule_id) {
+              <li>{{ rule.rule_id }} — {{ rule.disposition }} (valor: {{ rule.actual_value ?? 'sin dato' }} mm)</li>
+            }
+          </ul>
+        }
+      } @else if (chirpsError()) {
+        <p role="alert">No fue posible cargar los acumulados CHIRPS.</p>
+      } @else {
+        <p role="status">Cargando acumulados CHIRPS…</p>
+      }
+    </section>
+
+    <section id="mapa" aria-labelledby="map-title">
+      <div class="section-heading">
+        <h2 id="map-title">Mapa ráster NOAA OISST</h2>
+        <p>Capa internacional experimental sobre ventanas SST locales. No es alerta ni dato oficial peruano.</p>
+      </div>
+      <label for="noaa-window">Ventana NOAA SST:</label>
+      <select id="noaa-window" [value]="noaaWindow()" (change)="setNoaaWindow($any($event.target).value)">
+        <option value="24h">24 h</option>
+        <option value="72h">72 h</option>
+        <option value="10d">10 días</option>
+      </select>
+      <div id="noaa-map" class="noaa-map" role="img" aria-label="Mapa de temperatura superficial del mar NOAA OISST">
+      </div>
+      @if (mapError()) {
+        <p role="alert">No fue posible inicializar MapLibre en este entorno.</p>
+      }
+      <p class="source">Fuente: NOAA OISST (internacional) · Ventanas: medias SST 24 h, 72 h y 10 d · Vigencia del extracto: 1-10 ene 2025 · No son acumulados de lluvia</p>
+    </section>
+
+    <section id="activos" aria-labelledby="assets-title">
+      <div class="section-heading">
+        <h2 id="assets-title">Activos</h2>
+        <p>Listado demostrativo; no corresponde a infraestructura real.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Activos ficticios para la interfaz</caption>
+          <thead>
+            <tr><th scope="col">Activo</th><th scope="col">Tipo</th><th scope="col">Riesgo</th><th scope="col">Fuente</th><th scope="col">Vigencia</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Activo A</td><td>Instalación ficticia</td><td><span class="risk low">Riesgo bajo</span></td><td>Dato demo</td><td>17 dic 2026</td></tr>
+            <tr><td>Activo B</td><td>Instalación ficticia</td><td><span class="risk moderate">Riesgo medio</span></td><td>Dato demo</td><td>17 dic 2026</td></tr>
+            <tr><td>Activo C</td><td>Instalación ficticia</td><td><span class="risk high">Riesgo alto</span></td><td>Dato demo</td><td>17 dic 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+=======
     </details>
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
   </main>
 
   <footer>

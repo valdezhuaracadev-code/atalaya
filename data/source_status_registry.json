@@ -1,0 +1,72 @@
+{
+  "registry_version": "1.0",
+  "sources": [
+    {
+      "id": "senamhi",
+      "name": "SENAMHI",
+      "status": "api_publica_probada_avisos_vigentes",
+      "access": "public_https",
+      "url_configured": true,
+      "format_validated": true,
+      "license_validated": false,
+      "contacted": true,
+      "reason": "API pública respondió avisos vigentes; PMTiles probado con HEAD y HTTP Range"
+    },
+    {
+      "id": "cdc-minsa",
+      "name": "CDC-MINSA",
+      "status": "visor_publico_sin_formato_descarga",
+      "access": "public_https",
+      "url_configured": true,
+      "format_validated": false,
+      "license_validated": false,
+      "contacted": true,
+      "reason": "Shiny/DGE respondió; no se confirmó endpoint de datos descargable"
+    },
+    {
+      "id": "noaa-oisst",
+      "name": "NOAA OISST",
+      "status": "probe_publico_ok",
+      "access": "public_https",
+      "url_configured": true,
+      "format_validated": true,
+      "license_validated": false,
+      "contacted": true,
+      "reason": "ERDDAP público probado con una consulta mínima; licencia/términos pendientes"
+    },
+    {
+      "id": "chirps",
+      "name": "CHIRPS",
+      "status": "catalogo_no_verificado",
+      "access": "public_http",
+      "url_configured": true,
+      "format_validated": false,
+      "license_validated": false,
+      "contacted": false,
+      "reason": "Catálogo candidato; timeout desde el entorno actual"
+    },
+    {
+      "id": "enfen-imarpe",
+      "name": "ENFEN/IMARPE",
+      "status": "sin_validar",
+      "access": "unknown",
+      "url_configured": false,
+      "format_validated": false,
+      "license_validated": false,
+      "contacted": false,
+      "reason": "Acceso y validacion pendientes"
+    },
+    {
+      "id": "cenepred-sigrid",
+      "name": "CENEPRED/SIGRID",
+      "status": "pagina_y_archivo_publicos_probados",
+      "access": "public_https",
+      "url_configured": true,
+      "format_validated": true,
+      "license_validated": false,
+      "contacted": true,
+      "reason": "Página y ZIP FONDES respondieron; formato interno/licencia pendientes"
+    }
+  ],
+  "disclaimer": "Contratos fundacionales; no indican integracion ni disponibilidad"
+}

@@ -1,0 +1,26 @@
+{
+  "endpoints": {
+    "GET /fuentes/salud": {
+      "response": "FuentesSaludResponse",
+      "fields": ["fuentes", "aviso"],
+      "source_fields": ["fuente", "estado", "motivo"],
+      "forbidden_fields": ["url", "credentials"]
+    },
+    "GET /fuentes/{fuente_id}/salud": {
+      "response": "FuenteSaludResponse",
+      "source_fields": ["fuente", "estado", "motivo"],
+      "missing_behavior": "404 with non-contacting source-not-found contract",
+      "forbidden_fields": ["url", "credentials"]
+    }
+  },
+  "ui": {
+    "fields": ["fuente", "estado", "motivo", "aviso"],
+    "presentation": "table or list",
+    "rules": [
+      "Do not render source links from this contract.",
+      "Do not map unvalidated/pending to available.",
+      "Do not show red/green status lamps before independent evidence.",
+      "Always present aviso."
+    ]
+  }
+}

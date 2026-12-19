@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+import { AfterViewInit, Component, inject, signal } from '@angular/core';
+import { ApiService, ChirpsEvaluationResponse, ChirpsWindowsResponse, EstadoResponse, RainDemoResponse, ThresholdDemoResponse } from './api.service';
+import * as maplibregl from 'maplibre-gl';
+=======
 import { Component, inject, signal } from '@angular/core';
 import {
   AguaSatelitalResponse,
@@ -11,6 +16,7 @@ import { ConsultaLluvia, LluviaPanel } from './lluvia-panel';
 import { MapaPanel } from './mapa-panel';
 import { SituacionPanel } from './situacion-panel';
 import { ZonasPanel } from './zonas-panel';
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
 
 @Component({
   selector: 'app-root',
@@ -18,11 +24,27 @@ import { ZonasPanel } from './zonas-panel';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
+<<<<<<< HEAD
+export class App implements AfterViewInit {
+=======
 export class App {
   private readonly api = inject(ApiService);
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
   protected readonly title = signal('Atalaya FEN');
   protected readonly estado = signal<EstadoResponse | null>(null);
   protected readonly estadoError = signal(false);
+<<<<<<< HEAD
+  protected readonly lluvia = signal<RainDemoResponse | null>(null);
+  protected readonly lluviaError = signal(false);
+  protected readonly umbrales = signal<ThresholdDemoResponse | null>(null);
+  protected readonly umbralesError = signal(false);
+  protected readonly chirps = signal<ChirpsWindowsResponse | null>(null);
+  protected readonly chirpsError = signal(false);
+  protected readonly chirpsEvaluation = signal<ChirpsEvaluationResponse | null>(null);
+  protected readonly mapError = signal(false);
+  protected readonly noaaWindow = signal<'24h' | '72h' | '10d'>('24h');
+  private noaaMap?: maplibregl.Map;
+=======
   protected readonly avisos = signal<AvisosSenamhiResponse | null>(null);
   protected readonly avisosError = signal(false);
   protected readonly lluviaReal = signal<RainRealResponse | null>(null);
@@ -33,6 +55,7 @@ export class App {
   protected readonly aguaVisible = signal(false);
   protected readonly aguaCargando = signal(false);
   protected readonly aguaError = signal(false);
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
 
   constructor() {
     this.api.estado().subscribe({
@@ -47,6 +70,67 @@ export class App {
       next: (value) => this.lluviaReal.set(value),
       error: () => this.lluviaRealError.set(true),
     });
+    this.api.chirpsWindows().subscribe({
+      next: (value) => this.chirps.set(value),
+      error: () => this.chirpsError.set(true),
+    });
+    this.api.chirpsEvaluation().subscribe({
+      next: (value) => this.chirpsEvaluation.set(value),
+      error: () => this.chirpsError.set(true),
+    });
+  }
+
+  ngAfterViewInit(): void {
+    const container = document.getElementById('noaa-map');
+    if (!container) return;
+
+    try {
+      maplibregl.setWorkerUrl('/assets/maplibre-gl-worker.js');
+      this.noaaMap = new maplibregl.Map({
+        container,
+        style: {
+          version: 8,
+          sources: {},
+          layers: [],
+        },
+        center: [-75, -10],
+        zoom: 4,
+      });
+
+      this.noaaMap.on('load', () => {
+        this.noaaMap?.addSource('noaa-oisst', {
+          type: 'raster',
+          tiles: [
+            '/raster/tiles/WebMercatorQuad/{z}/{x}/{y}.png'
+              + '?url=/data/cogs/noaa-windows/noaa-sst-24h.cog.tif'
+              + '&rescale=-2,35'
+              + '&colormap_name=turbo',
+          ],
+          tileSize: 256,
+          attribution: 'NOAA OISST (internacional)',
+        });
+        this.noaaMap?.addLayer({
+          id: 'noaa-oisst',
+          type: 'raster',
+          source: 'noaa-oisst',
+          paint: { 'raster-opacity': 0.72 },
+        });
+      });
+    } catch {
+      this.mapError.set(true);
+    }
+  }
+
+  protected setNoaaWindow(value: string): void {
+    if (value !== '24h' && value !== '72h' && value !== '10d') return;
+    this.noaaWindow.set(value);
+    const source = this.noaaMap?.getSource('noaa-oisst') as maplibregl.RasterTileSource | undefined;
+    source?.setTiles([
+      '/raster/tiles/WebMercatorQuad/{z}/{x}/{y}.png'
+        + `?url=/data/cogs/noaa-windows/noaa-sst-${value}.cog.tif`
+        + '&rescale=-2,35'
+        + '&colormap_name=turbo',
+    ]);
   }
 
   protected consultarLluvia(pedido: ConsultaLluvia): void {

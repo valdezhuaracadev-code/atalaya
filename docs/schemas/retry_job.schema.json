@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "source_id", "operation", "state", "attempt", "max_attempts", "retry_policy", "created_at"],
+  "properties": {
+    "job_id": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "operation": {"type": "string", "enum": ["download", "import", "validate"]},
+    "state": {"type": "string", "enum": ["queued", "running", "retry_scheduled", "succeeded", "failed", "cancelled"]},
+    "attempt": {"type": "integer", "minimum": 1},
+    "max_attempts": {"type": "integer", "minimum": 1},
+    "retry_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "initial_delay_seconds", "max_delay_seconds", "max_attempts"],
+      "properties": {
+        "strategy": {"type": "string", "enum": ["none", "fixed", "exponential_backoff"]},
+        "initial_delay_seconds": {"type": "integer", "minimum": 0},
+        "max_delay_seconds": {"type": "integer", "minimum": 0},
+        "max_attempts": {"type": "integer", "minimum": 1}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "next_attempt_at": {"type": "string", "format": "date-time"},
+    "error": {"type": "string"}
+  }
+}

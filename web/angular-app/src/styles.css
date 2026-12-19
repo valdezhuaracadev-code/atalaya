@@ -1,3 +1,6 @@
+<<<<<<< HEAD
+@import 'maplibre-gl/dist/maplibre-gl.css';
+=======
 /* ============================================================
    Atalaya FEN · Design system global
    Tokens, base y primitivas compartidas por todos los paneles.
@@ -349,3 +352,4 @@ dd { margin: 0; }
   html { scroll-behavior: auto; }
   .nube, .gota, .charco { animation: none; }
 }
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394

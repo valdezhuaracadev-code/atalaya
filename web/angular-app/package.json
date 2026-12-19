@@ -17,7 +17,11 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+<<<<<<< HEAD
+    "maplibre-gl": "^6.22.0",
+=======
     "maplibre-gl": "6.22.0",
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
