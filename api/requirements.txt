@@ -10,6 +10,10 @@ argon2-cffi==25.1.0
 PyJWT==2.15.1
 rasterio==1.5.2
 valkey==6.2.0
+<<<<<<< HEAD
 prometheus-client==0.27.0
 titiler.core==2.5.0
 rio-tiler==9.6.1
+=======
+pillow==12.0.0
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394

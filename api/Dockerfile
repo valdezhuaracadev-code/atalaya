@@ -14,9 +14,16 @@ RUN apt-get update \
 COPY api/app/ ./app/
 COPY alembic/ ./alembic/
 COPY alembic.ini .
+<<<<<<< HEAD
 COPY data/cogs/ /data/cogs/
 COPY data/phase2/ /data/phase2/
 COPY data/chirps_climateserv_windows.csv /data/chirps_climateserv_windows.csv
+=======
+COPY data/demo/ ./data/demo/
+COPY data/phase2/ ./data/phase2/
+
+ENV ATALAYA_DATA_DIR=/app/data
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
 
 RUN useradd --create-home --uid 10001 appuser
 USER appuser

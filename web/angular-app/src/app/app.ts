@@ -1,18 +1,39 @@
+<<<<<<< HEAD
 import { AfterViewInit, Component, inject, signal } from '@angular/core';
 import { ApiService, ChirpsEvaluationResponse, ChirpsWindowsResponse, EstadoResponse, RainDemoResponse, ThresholdDemoResponse } from './api.service';
 import * as maplibregl from 'maplibre-gl';
+=======
+import { Component, inject, signal } from '@angular/core';
+import {
+  AguaSatelitalResponse,
+  ApiService,
+  AvisosSenamhiResponse,
+  EstadoResponse,
+  RainRealResponse,
+} from './api.service';
+import { InfografiaPanel } from './infografia-panel';
+import { ConsultaLluvia, LluviaPanel } from './lluvia-panel';
+import { MapaPanel } from './mapa-panel';
+import { SituacionPanel } from './situacion-panel';
+import { ZonasPanel } from './zonas-panel';
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [SituacionPanel, MapaPanel, ZonasPanel, InfografiaPanel, LluviaPanel],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
+<<<<<<< HEAD
 export class App implements AfterViewInit {
+=======
+export class App {
+  private readonly api = inject(ApiService);
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
   protected readonly title = signal('Atalaya FEN');
-  protected readonly api = inject(ApiService);
   protected readonly estado = signal<EstadoResponse | null>(null);
   protected readonly estadoError = signal(false);
+<<<<<<< HEAD
   protected readonly lluvia = signal<RainDemoResponse | null>(null);
   protected readonly lluviaError = signal(false);
   protected readonly umbrales = signal<ThresholdDemoResponse | null>(null);
@@ -23,19 +44,31 @@ export class App implements AfterViewInit {
   protected readonly mapError = signal(false);
   protected readonly noaaWindow = signal<'24h' | '72h' | '10d'>('24h');
   private noaaMap?: maplibregl.Map;
+=======
+  protected readonly avisos = signal<AvisosSenamhiResponse | null>(null);
+  protected readonly avisosError = signal(false);
+  protected readonly lluviaReal = signal<RainRealResponse | null>(null);
+  protected readonly lluviaRealError = signal(false);
+  protected readonly lluviaCargando = signal(false);
+  protected readonly lluviaConsultaError = signal<string | null>(null);
+  protected readonly aguaSatelital = signal<AguaSatelitalResponse | null>(null);
+  protected readonly aguaVisible = signal(false);
+  protected readonly aguaCargando = signal(false);
+  protected readonly aguaError = signal(false);
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
 
   constructor() {
     this.api.estado().subscribe({
       next: (value) => this.estado.set(value),
       error: () => this.estadoError.set(true),
     });
-    this.api.lluviaDemo().subscribe({
-      next: (value) => this.lluvia.set(value),
-      error: () => this.lluviaError.set(true),
+    this.api.senamhiAvisos().subscribe({
+      next: (value) => this.avisos.set(value),
+      error: () => this.avisosError.set(true),
     });
-    this.api.umbralesDemo().subscribe({
-      next: (value) => this.umbrales.set(value),
-      error: () => this.umbralesError.set(true),
+    this.api.lluviaReal().subscribe({
+      next: (value) => this.lluviaReal.set(value),
+      error: () => this.lluviaRealError.set(true),
     });
     this.api.chirpsWindows().subscribe({
       next: (value) => this.chirps.set(value),
@@ -100,19 +133,42 @@ export class App implements AfterViewInit {
     ]);
   }
 
-  protected barX(index: number): number {
-    return 32 + index * 48;
+  protected consultarLluvia(pedido: ConsultaLluvia): void {
+    this.lluviaCargando.set(true);
+    this.lluviaConsultaError.set(null);
+    this.api.lluviaPunto(pedido).subscribe({
+      next: (value) => {
+        this.lluviaReal.set(value);
+        this.lluviaRealError.set(false);
+        this.lluviaCargando.set(false);
+      },
+      error: () => {
+        this.lluviaConsultaError.set('No pudimos consultar ese lugar. Intenta de nuevo.');
+        this.lluviaCargando.set(false);
+      },
+    });
   }
 
-  protected barHeight(value: number): number {
-    return Math.max(0, Math.min(120, value * 12));
-  }
-
-  protected barY(value: number): number {
-    return 140 - this.barHeight(value);
-  }
-
-  protected shortDate(value: string): string {
-    return value.slice(5);
+  /** La máscara satelital es pesada: se descarga solo al activarla por primera vez. */
+  protected alternarAguaSatelital(): void {
+    if (this.aguaVisible()) {
+      this.aguaVisible.set(false);
+      return;
+    }
+    this.aguaVisible.set(true);
+    if (this.aguaSatelital()) return;
+    this.aguaCargando.set(true);
+    this.aguaError.set(false);
+    this.api.aguaSatelital().subscribe({
+      next: (value) => {
+        this.aguaSatelital.set(value);
+        this.aguaCargando.set(false);
+      },
+      error: () => {
+        this.aguaError.set(true);
+        this.aguaCargando.set(false);
+        this.aguaVisible.set(false);
+      },
+    });
   }
 }

@@ -1,14 +1,32 @@
 <a class="skip-link" href="#contenido">Ir al contenido</a>
 
 <div class="app-shell">
-  <header class="topbar">
-    <div>
-      <p class="eyebrow">MODO DEMO · FASE 1</p>
-      <h1>{{ title() }}</h1>
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 21h5l-1-12h-3l-1 12Z" />
+        <path d="M10.5 9V6.5h3V9" />
+        <path d="M12 3.5v3" />
+        <path d="m4 7 5 2M20 7l-5 2" />
+        <path d="M8.5 21h7" />
+      </svg>
+      <div>
+        <p class="eyebrow">El Niño costero 2026-2027</p>
+        <h1>{{ title() }}</h1>
+        <p class="lema">Avisos oficiales de SENAMHI, ordenados para decidir.</p>
+      </div>
     </div>
-    <p class="demo-badge" aria-label="Todos los datos visibles son demostrativos">Datos demostrativos</p>
+    <nav aria-label="Secciones principales">
+      <a href="#situacion">Alerta</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#zonas">Dónde</a>
+      <a href="#infografia">Infografía</a>
+      <a href="#lluvia">Lluvia</a>
+      <a href="#detalles-tecnicos">Acerca de</a>
+    </nav>
   </header>
 
+<<<<<<< HEAD
   <nav aria-label="Secciones principales">
     <a href="#tablero">Tablero</a>
     <a href="#lluvia">Lluvia 10 días</a>
@@ -18,100 +36,70 @@
     <a href="#activos">Activos</a>
   </nav>
 
+=======
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
   <main id="contenido">
-    <section id="tablero" aria-labelledby="dashboard-title">
-      <div class="section-heading">
-        <h2 id="dashboard-title">Tablero</h2>
-        <p>Resumen de apoyo a decisiones. No es una alerta oficial.</p>
-      </div>
+    <app-situacion-panel [avisos]="avisos()" [error]="avisosError()" />
+    <app-mapa-panel
+      [avisos]="avisos()"
+      [agua]="aguaSatelital()"
+      [aguaVisible]="aguaVisible()"
+      [aguaCargando]="aguaCargando()"
+      [aguaError]="aguaError()"
+      (alternarAgua)="alternarAguaSatelital()"
+    />
+    <app-zonas-panel [avisos]="avisos()" [error]="avisosError()" />
+    <app-infografia-panel />
+    <app-lluvia-panel
+      [real]="lluviaReal()"
+      [realError]="lluviaRealError()"
+      [cargando]="lluviaCargando()"
+      [consultaError]="lluviaConsultaError()"
+      (consultar)="consultarLluvia($event)"
+    />
 
-      <div class="api-status" role="status">
-        <strong>Estado API:</strong>
-        @if (estado(); as estadoApi) {
-          <span>{{ estadoApi.estado }} — {{ estadoApi.motivo }}</span>
-        } @else if (estadoError()) {
-          <span>no disponible desde <code>/api/estado</code></span>
-        } @else {
-          <span>consultando <code>/api/estado</code>…</span>
-        }
-      </div>
-
-      <div class="summary-grid">
-        <article>
-          <h3>Activos supervisados</h3>
-          <p class="metric">3 <span>(demo)</span></p>
-          <dl>
-            <dt>Fuente</dt><dd>Conjunto ficticio para interfaz</dd>
-            <dt>Vigencia</dt><dd>17 dic 2026</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>Riesgo agregado</h3>
-          <p class="risk moderate">Riesgo medio</p>
-          <dl>
-            <dt>Fuente</dt><dd>Clasificación ficticia de demostración</dd>
-            <dt>Vigencia</dt><dd>17 dic 2026</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>Eventos</h3>
-          <p class="metric">1 <span>(demo)</span></p>
-          <dl>
-            <dt>Fuente</dt><dd>Registro ficticio de interfaz</dd>
-            <dt>Vigencia</dt><dd>17 dic 2026</dd>
-          </dl>
-        </article>
-      </div>
-    </section>
-
-    <section id="lluvia" aria-labelledby="rain-title">
-      <div class="section-heading">
-        <h2 id="rain-title">Lluvia sintética · 10 días</h2>
-        <p>Datos exclusivamente demostrativos; no son mediciones ni pronósticos.</p>
-      </div>
-      @if (lluvia(); as rain) {
-        <div class="data-provenance">
-          <span><strong>Fuente:</strong> {{ rain.fuente }} ({{ rain.origen_datos }})</span>
-          <span><strong>Vigencia:</strong> no declarada en el contrato demo</span>
-          <span><strong>Contrato:</strong> {{ rain.contrato }}</span>
-        </div>
-        <p>{{ rain.aviso }}</p>
-        <figure class="rain-chart">
-          <figcaption>Gráfico de lluvia sintética en milímetros por día</figcaption>
-          <svg viewBox="0 0 520 180" role="img" [attr.aria-label]="'Gráfico de 10 días de lluvia sintética. ' + rain.dias.length + ' puntos disponibles.'">
-            <title>Gráfico de lluvia sintética de 10 días</title>
-            <line x1="32" y1="140" x2="500" y2="140" class="chart-axis" />
-            @for (day of rain.dias; track day.fecha; let i = $index) {
-              <rect [attr.x]="barX(i)" [attr.y]="barY(day.valor_mm)" width="30" [attr.height]="barHeight(day.valor_mm)" class="chart-bar">
-                <title>{{ day.fecha }}: {{ day.valor_mm }} mm, {{ day.estado }}</title>
-              </rect>
-              <text [attr.x]="barX(i) + 15" y="158" text-anchor="middle" class="chart-label">{{ shortDate(day.fecha) }}</text>
+    <details id="detalles-tecnicos" class="panel technical-panel">
+      <summary>Acerca de Atalaya FEN, fuentes y detalles técnicos</summary>
+      <div class="technical-body">
+        <p>
+          Atalaya FEN reúne los avisos oficiales de SENAMHI, los ordena por nivel publicado y
+          zona, y muestra las recomendaciones de la propia institución. No genera alertas,
+          no reclasifica los avisos y no reemplaza a SENAMHI ni a las autoridades competentes.
+          También ofrece lluvia de referencia de Open-Meteo (no oficial) e infografías para
+          compartir.
+        </p>
+        <dl>
+          <dt>Estado del servicio</dt>
+          <dd>
+            @if (estado(); as estadoApi) {
+              {{ estadoApi.estado }} — {{ estadoApi.motivo }}
+            } @else if (estadoError()) {
+              No disponible
+            } @else {
+              Consultando…
             }
-          </svg>
-        </figure>
-        <div class="table-wrap">
-          <table>
-            <caption>Lista accesible de los diez días sintéticos</caption>
-            <thead><tr><th scope="col">Fecha</th><th scope="col">Lluvia (mm)</th><th scope="col">Estado</th></tr></thead>
-            <tbody>
-              @for (day of rain.dias; track day.fecha) {
-                <tr><td>{{ day.fecha }}</td><td>{{ day.valor_mm }}</td><td>{{ day.estado }}</td></tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      } @else if (lluviaError()) {
-        <p role="alert">No fue posible cargar el conjunto sintético de lluvia.</p>
-      } @else {
-        <p role="status">Cargando datos sintéticos de lluvia…</p>
-      }
-    </section>
-
-    <section id="umbrales" aria-labelledby="threshold-title">
-      <div class="section-heading">
-        <h2 id="threshold-title">Umbrales y acciones demostrativas</h2>
-        <p>No son umbrales operativos ni generan alertas reales.</p>
+          </dd>
+          <dt>Avisos oficiales</dt>
+          <dd>
+            SENAMHI, servicio WFS público. Los avisos se muestran tal como se publican;
+            Atalaya no los reclasifica.
+          </dd>
+          <dt>Lluvia prevista</dt>
+          <dd>
+            @if (lluviaReal(); as lluvia) {
+              {{ lluvia.procedencia.fuente }} (no oficial) · {{ lluvia.procedencia.licencia }} ·
+              {{ lluvia.procedencia.url_consulta }} · Consultado: {{ lluvia.procedencia.consultado_en }}
+            } @else if (lluviaRealError()) {
+              Sin datos disponibles
+            } @else {
+              Consultando…
+            }
+          </dd>
+          <dt>Mapa base</dt>
+          <dd>© OpenStreetMap contributors</dd>
+        </dl>
       </div>
+<<<<<<< HEAD
       @if (umbrales(); as config) {
         <div class="data-provenance">
           <span><strong>Fuente:</strong> fixture local sintético de umbrales y acciones</span>
@@ -216,9 +204,14 @@
         </table>
       </div>
     </section>
+=======
+    </details>
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
   </main>
 
   <footer>
-    Producto de apoyo a la decisión. No reemplaza avisos oficiales.
+    <p>Herramienta de apoyo a la decisión. No reemplaza los avisos oficiales.</p>
+    <p class="confianza">Avisos oficiales de SENAMHI, sin reclasificar · Sin cuentas ni rastreo</p>
+    <p class="source">Atalaya FEN · MVP local</p>
   </footer>
 </div>

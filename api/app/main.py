@@ -17,6 +17,7 @@ from titiler.core.factory import TilerFactory
 from rio_tiler.errors import TileOutsideBounds
 
 from .assets import router as assets_router
+from .phase1 import router as phase1_router
 from .phase2 import router as phase2_router
 
 
@@ -95,6 +96,7 @@ app = FastAPI(
 )
 
 app.include_router(assets_router)
+app.include_router(phase1_router)
 app.include_router(phase2_router)
 titiler = TilerFactory()
 app.include_router(titiler.router, prefix="/raster")

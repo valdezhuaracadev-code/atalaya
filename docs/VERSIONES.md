@@ -12,8 +12,9 @@ Las versiones siguientes son referencias iniciales tomadas del prompt. Deben ver
 | Pydantic | 2.14.4 | Ultima estable consultada en PyPI |
 | Uvicorn | 0.58.0 | Ultima estable consultada en PyPI |
 | Nginx | nginx:1.31.11-alpine | Tag confirmado |
-| Angular | 22.3.4 | Ultima estable consultada en npm; pendiente crear frontend Angular |
-| MapLibre GL JS | 6.22.0 | Ultima estable consultada en npm |
+| Angular | 22.3.4 | Frontend creado en `web/angular-app` (standalone, zoneless) |
+| MapLibre GL JS | 6.22.0 | Instalado y fijado; worker copiado desde el paquete a `web/angular-app/public/maplibre/maplibre-gl-worker.js` |
+| Pillow | 12.0.0 | Fijado en `api/requirements.txt` para la infografía PNG; licencia HPND. Fuentes DejaVu Sans con licencia libre en `api/app/recursos/fuentes/` |
 
 ## Migracion PostgreSQL
 

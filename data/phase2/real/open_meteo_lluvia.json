@@ -1,0 +1,71 @@
+{
+  "procedencia": {
+    "fuente": "Open-Meteo",
+    "url_consulta": "https://api.open-meteo.com/v1/forecast",
+    "consultado_en": "2026-12-18T14:26:33.474798+00:00",
+    "latitud": -12.056238,
+    "longitud": -77.06198,
+    "lugar": "Lima, Perú",
+    "zona_horaria": "America/Lima",
+    "licencia": "CC BY 4.0 (Open-Meteo); requiere atribución a Open-Meteo.com",
+    "oficial": false
+  },
+  "pronostico": {
+    "contrato": "lluvia-10-dias/v1",
+    "fuente": "open-meteo",
+    "origen_datos": "modelo_meteorologico_internacional_no_oficial",
+    "aviso": "Consolidación de modelos meteorológicos internacionales; no es un dato oficial de SENAMHI ni una alerta.",
+    "dias": [
+      {
+        "fecha": "2026-12-18",
+        "valor_mm": 0.7,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-19",
+        "valor_mm": 0.1,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-20",
+        "valor_mm": 0.2,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-21",
+        "valor_mm": 0.1,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-22",
+        "valor_mm": 0.0,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-23",
+        "valor_mm": 0.0,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-24",
+        "valor_mm": 0.6,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-25",
+        "valor_mm": 0.0,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-26",
+        "valor_mm": 0.0,
+        "estado": "modelo"
+      },
+      {
+        "fecha": "2026-12-27",
+        "valor_mm": 0.0,
+        "estado": "modelo"
+      }
+    ]
+  }
+}

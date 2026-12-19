@@ -18,7 +18,7 @@ export interface RainDay {
   estado: string;
 }
 
-export interface RainDemoResponse {
+export interface RainForecast {
   contrato: string;
   fuente: string;
   origen_datos: string;
@@ -26,25 +26,105 @@ export interface RainDemoResponse {
   dias: RainDay[];
 }
 
-export interface ThresholdDemo {
-  id: string;
-  metric: string;
-  operator: string;
-  value: number;
-  action_id: string;
-  enabled: boolean;
+export interface RainRealProcedencia {
+  fuente: string;
+  url_consulta: string;
+  consultado_en: string;
+  latitud: number;
+  longitud: number;
+  lugar?: string | null;
+  zona_horaria: string;
+  licencia: string;
+  oficial: boolean;
 }
 
-export interface ActionDemo {
-  id: string;
-  label: string;
-  severity: string;
+export interface RainRealResponse {
+  procedencia: RainRealProcedencia;
+  pronostico: RainForecast;
 }
 
-export interface ThresholdDemoResponse {
+export interface AguaSatelitalProcedencia {
+  fuente: string;
+  acceso: string;
+  escena: string;
+  fecha_escena: string;
+  consultado_en: string;
+  ventana_bbox: number[];
+  crs_origen: string;
+  resolucion_m: number;
+  metodo: string;
+  licencia: string;
+  oficial: boolean;
   aviso: string;
-  thresholds: ThresholdDemo[];
-  actions: ActionDemo[];
+}
+
+export interface AguaSatelitalResponse {
+  procedencia: AguaSatelitalProcedencia;
+  geometria: {
+    type: 'FeatureCollection';
+    features: unknown[];
+  };
+}
+
+export interface AvisoNormalizado {
+  id: string;
+  nivel: string;
+  titulo: string;
+  ubicacion: string;
+  detalle: string;
+  recomendacion: string;
+  fecha: string;
+  departamento: string;
+  provincia: string;
+  distrito: string;
+  geometry: unknown;
+}
+
+export interface FamiliaAvisos {
+  id: string;
+  titulo: string;
+  url_consulta: string;
+  estado: string;
+  total: number;
+  niveles: Record<string, number>;
+  avisos: AvisoNormalizado[];
+}
+
+export interface AvisosSenamhiResponse {
+  procedencia: {
+    fuente: string;
+    oficial: boolean;
+    consultado_en: string;
+  };
+  familias: FamiliaAvisos[];
+}
+
+export interface InfografiaTema {
+  id: string;
+  etiqueta: string;
+  descripcion: string;
+  total: number;
+  max_rango: number;
+}
+
+export interface InfografiaAmbito {
+  id: string;
+  etiqueta: string;
+  total: number;
+}
+
+export interface InfografiaOpcionesResponse {
+  procedencia: {
+    fuente: string;
+    oficial: boolean;
+    consultado_en: string;
+  };
+  temas: InfografiaTema[];
+  ambitos: InfografiaAmbito[];
+  sugerido: {
+    tema: string;
+    ambito: string;
+  };
 }
 
 export interface ChirpsWindow {
@@ -93,12 +173,35 @@ export class ApiService {
     return this.http.get<SaludResponse>('/api/salud');
   }
 
-  lluviaDemo() {
-    return this.http.get<RainDemoResponse>('/api/fase2/lluvia/demo-10-dias');
+  lluviaReal() {
+    return this.http.get<RainRealResponse>('/api/fase2/lluvia/real');
   }
 
-  umbralesDemo() {
-    return this.http.get<ThresholdDemoResponse>('/api/fase2/umbrales');
+  lluviaPunto(pedido: { lat?: number; lon?: number; q?: string }) {
+    const params: Record<string, string> = {};
+    if (pedido.q) params['q'] = pedido.q;
+    if (pedido.lat !== undefined) params['lat'] = String(pedido.lat);
+    if (pedido.lon !== undefined) params['lon'] = String(pedido.lon);
+    return this.http.get<RainRealResponse>('/api/fase2/lluvia/punto', { params });
+  }
+
+  aguaSatelital() {
+    return this.http.get<AguaSatelitalResponse>('/api/fase2/satelite/sentinel1/agua');
+  }
+
+  senamhiAvisos() {
+    return this.http.get<AvisosSenamhiResponse>('/api/fase1/senamhi/avisos');
+  }
+
+  infografiaOpciones() {
+    return this.http.get<InfografiaOpcionesResponse>('/api/fase1/senamhi/infografia/opciones');
+  }
+
+  infografia(tema: string, ambito: string) {
+    return this.http.get('/api/fase1/senamhi/infografia', {
+      params: { tema, ambito },
+      responseType: 'blob',
+    });
   }
 
   chirpsWindows() {

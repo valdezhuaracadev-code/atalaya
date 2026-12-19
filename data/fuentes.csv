@@ -1,4 +1,5 @@
 fuente,tipo,url,metodo,licencia
+<<<<<<< HEAD
 ENFEN/IMARPE,oficial,https://www.imarpe.gob.pe/nino/,GET,pendiente_validar
 SENAMHI,oficial,https://observatorio.senamhi.gob.pe/gestion-riesgo-desastres/avisos-meteorologicos,GET,pendiente_validar
 CENEPRED/SIGRID,oficial,https://sigrid.cenepred.gob.pe/sigridv3/,GET,pendiente_validar
@@ -6,3 +7,21 @@ NOAA OISST,internacional,https://www.ncei.noaa.gov/erddap/griddap/ncdc_oisst_v2_
 NASA IMERG,internacional,https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/GPM_3IMERGDE.07/,HTTPS/Earthdata Login,pendiente_validar
 CHIRPS,internacional,https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_daily/,GET,pendiente_validar
 CDC-MINSA,oficial,https://app7.dge.gob.pe/maps2/shiny_metaxenicas_web/,GET,pendiente_validar
+=======
+ENFEN/IMARPE,oficial,,,
+SENAMHI,oficial,https://www.senamhi.gob.pe/,GET,
+SENAMHI Avisos Hidrológicos (WFS),oficial,https://idesep.senamhi.gob.pe/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=g_dbphisis:aviso_hidro_pub&outputFormat=application/json,GET,
+CENEPRED/SIGRID,oficial,https://sigrid.cenepred.gob.pe/,GET,
+NOAA OISST,internacional,,,
+NOAA GFS (NOMADS),internacional,https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl,GET,Dominio publico (NOAA)
+NASA IMERG,internacional,,,
+CHIRPS,internacional,,,
+CDC-MINSA,oficial,,,
+Open-Meteo (modelo),internacional,https://api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.05&daily=precipitation_sum&timezone=America%2FLima&forecast_days=10,GET,CC BY 4.0 (atribucion a Open-Meteo.com)
+Sentinel-1 RTC (Planetary Computer),internacional,https://planetarycomputer.microsoft.com/api/stac/v1,GET,Sentinel-1 Copernicus (ESA) / RTC ASF (NASA) - atribucion
+Copernicus Data Space Ecosystem,internacional,https://catalogue.dataspace.copernicus.eu/stac,GET,Copernicus (ESA) - datos abiertos con atribucion
+ASF Vertex (Alaska Satellite Facility),internacional,,,
+USGS LandsatLook STAC,internacional,https://landsatlook.usgs.gov/stac-server/,GET,Dominio publico (USGS) - descarga con cuenta
+INPE data.inpe.br,internacional,https://data.inpe.br/,GET,Datos abiertos INPE (Brasil)
+NASA CMR-STAC,internacional,https://cmr.earthdata.nasa.gov/stac/,GET,NASA datos abiertos - descarga con Earthdata Login
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394

@@ -30,7 +30,7 @@ Garantizar criterios de aceptación, pruebas, carga y ausencia de regresiones.
 - Pruebas relevantes en verde.
 - Objetivos de API y mapa medidos.
 - Aislamiento por cliente cubierto.
-- Falos críticos tienen evidencia y seguimiento.
+- Fallos críticos tienen evidencia y seguimiento.
 
 ## Prompt base
 

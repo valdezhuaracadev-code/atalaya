@@ -1,13 +1,15 @@
 import json
 import csv
 import importlib.util
-from pathlib import Path
+from datetime import datetime, timezone
 from typing import AsyncIterator
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from .open_meteo import consultar as consultar_open_meteo
+from .open_meteo import geocodificar, normalizar as normalizar_open_meteo
 from .phase2_foundations import (
     InMemoryCache,
     InMemoryRateLimiter,
@@ -17,12 +19,17 @@ from .phase2_foundations import (
 )
 from .rainfall_contract import PronosticoDiezDias
 from .rules import Action, RuleEvaluation, Threshold, evaluate_thresholds
+from .rutas_datos import directorio_datos
 
 
 router = APIRouter(prefix="/fase2", tags=["fase2"])
 
+<<<<<<< HEAD
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "phase2"
 CHIRPS_WINDOWS_FILE = DATA_DIR.parent / "chirps_climateserv_windows.csv"
+=======
+DATA_DIR = directorio_datos("phase2")
+>>>>>>> 4738dfdb298fc43863ae47f35e8d8f9100de8394
 
 
 def _read_json(name: str) -> dict:
@@ -111,6 +118,27 @@ class ThresholdRegistryResponse(BaseModel):
     actions: list[Action]
 
 
+class LluviaRealProcedencia(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    fuente: str
+    url_consulta: str
+    consultado_en: str
+    latitud: float
+    longitud: float
+    lugar: str | None = None
+    zona_horaria: str
+    licencia: str
+    oficial: bool
+
+
+class LluviaRealResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    procedencia: LluviaRealProcedencia
+    pronostico: PronosticoDiezDias
+
+
 class RuleEvaluationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -127,6 +155,9 @@ class RuleEvaluationResponse(BaseModel):
 cache = InMemoryCache()
 rate_limiter = InMemoryRateLimiter()
 sse = LocalSseStub()
+# Respuestas crudas de Open-Meteo por punto (redondeado a 3 decimales), 10 min.
+lluvia_cache = InMemoryCache()
+LLUVIA_CACHE_SECONDS = 600
 
 
 @router.get("/fuentes", response_model=FuenteRegistryResponse)
@@ -153,6 +184,117 @@ def lluvia_demo_10_dias() -> PronosticoDiezDias:
     fixture = _read_json("lluvia_demo_10_dias.json")
     # This route intentionally exposes only fixture data, never source results.
     return PronosticoDiezDias.model_validate(fixture)
+
+
+@router.get("/lluvia/real", response_model=LluviaRealResponse)
+def lluvia_real() -> LluviaRealResponse:
+    # Snapshot real descargado por scripts/ingesta_open_meteo.py; no es fuente oficial.
+    ruta = DATA_DIR / "real" / "open_meteo_lluvia.json"
+    if not ruta.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status": "source_unavailable",
+                "reason": "sin_snapshot",
+                "message": "No hay snapshot real descargado; ejecuta scripts/ingesta_open_meteo.py.",
+            },
+        )
+    with ruta.open("r", encoding="utf-8") as handle:
+        return LluviaRealResponse.model_validate(json.load(handle))
+
+
+@router.get("/lluvia/punto", response_model=LluviaRealResponse)
+def lluvia_punto(
+    lat: float | None = Query(default=None, ge=-90, le=90),
+    lon: float | None = Query(default=None, ge=-180, le=180),
+    q: str | None = Query(default=None, min_length=2, max_length=80),
+) -> LluviaRealResponse:
+    """Pronóstico de referencia para un punto o un lugar buscado (no oficial).
+
+    Consulta Open-Meteo en vivo; no es un aviso de SENAMHI ni una alerta.
+    """
+    etiqueta: str | None = None
+
+    if q is not None and q.strip():
+        try:
+            encontrado = geocodificar(q.strip())
+        except (OSError, ValueError, KeyError) as exc:
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "status": "source_unavailable",
+                    "reason": "fuente_no_disponible",
+                    "message": "No se pudo consultar el buscador de lugares.",
+                },
+            ) from exc
+        if encontrado is None:
+            raise HTTPException(
+                status_code=404,
+                detail={
+                    "status": "not_found",
+                    "reason": "sin_resultado",
+                    "message": f"No se encontró «{q.strip()}» en Perú.",
+                },
+            )
+        lat = encontrado["lat"]
+        lon = encontrado["lon"]
+        etiqueta = encontrado["lugar"]
+
+    if lat is None or lon is None:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "status": "invalid_request",
+                "reason": "parametros_incompletos",
+                "message": "Indica lat y lon, o busca un lugar con q.",
+            },
+        )
+
+    clave = f"lluvia-punto:{lat:.3f}:{lon:.3f}"
+    payload = lluvia_cache.get(clave)
+    if payload is None:
+        try:
+            payload = consultar_open_meteo(lat, lon)
+        except (OSError, ValueError, KeyError) as exc:
+            raise HTTPException(
+                status_code=503,
+                detail={
+                    "status": "source_unavailable",
+                    "reason": "fuente_no_disponible",
+                    "message": "Open-Meteo no respondió; intenta de nuevo en unos minutos.",
+                },
+            ) from exc
+        lluvia_cache.set(clave, payload, LLUVIA_CACHE_SECONDS)
+
+    return LluviaRealResponse.model_validate(
+        normalizar_open_meteo(
+            payload,
+            lat,
+            lon,
+            datetime.now(timezone.utc).isoformat(),
+            etiqueta,
+        )
+    )
+
+
+@router.get("/satelite/sentinel1/agua")
+def satelite_sentinel1_agua() -> dict:
+    """Máscara experimental de agua Sentinel-1: contexto, no alerta oficial."""
+    ruta = DATA_DIR / "real" / "sentinel1_agua_piura.geojson"
+    if not ruta.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status": "source_unavailable",
+                "reason": "sin_mascara",
+                "message": (
+                    "No hay máscara satelital generada; "
+                    "ejecuta scripts/ingesta_sentinel1_agua.py."
+                ),
+            },
+        )
+    with ruta.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
 
 
 @router.get("/noaa/estado")

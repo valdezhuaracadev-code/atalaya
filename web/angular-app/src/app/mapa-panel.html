@@ -1,0 +1,65 @@
+<section id="mapa" class="panel" aria-labelledby="map-title">
+  <div class="panel-heading">
+    <h2 id="map-title">Mapa: dónde están los avisos</h2>
+    <p>Toca una zona para ver qué pasa y qué hacer. Rojo = nivel más alto.</p>
+  </div>
+  <div class="map-frame">
+    <div #mapContainer class="map-canvas" role="application" aria-label="Mapa interactivo con los avisos oficiales de SENAMHI sobre el Perú"></div>
+    <div class="map-tools" role="group" aria-label="Herramientas del mapa">
+      <button type="button" [disabled]="!mapaListo()" (click)="centrarPeru()">Centrar en el Perú</button>
+      <button type="button" [attr.aria-pressed]="medicionActiva()" [disabled]="!mapaListo()" (click)="alternarMedicion()">Medir distancia</button>
+      <button type="button" [attr.aria-pressed]="aguaVisible()" [disabled]="aguaCargando()" (click)="pedirAlternarAgua()">
+        {{ aguaCargando() ? 'Cargando agua…' : 'Agua satelital' }}
+      </button>
+      @if (puntosMedidos() > 0) {
+        <button type="button" (click)="limpiarMedicion()">Limpiar</button>
+        <span class="measure-readout" role="status">Distancia: {{ distanciaTotalKm().toFixed(1) }} km · {{ puntosMedidos() }} puntos</span>
+      }
+    </div>
+    <div class="map-legends">
+      @if (leyenda().length) {
+        <ul class="leyenda" aria-label="Leyenda de niveles de los avisos oficiales">
+          @for (nivel of leyenda(); track nivel.rango) {
+            <li>
+              <span class="swatch" [style.background]="nivel.color" aria-hidden="true"></span>
+              {{ nivel.etiqueta }} · {{ nivel.total }}
+            </li>
+          }
+        </ul>
+      }
+      @if (sinRespuesta()) {
+        <p class="map-legend error" role="alert">Alguna familia de avisos no respondió.</p>
+      }
+      @if (aguaVisible()) {
+        @if (agua(); as satelite) {
+          <ul class="leyenda" aria-label="Leyenda de la máscara de agua satelital">
+            <li>
+              <span class="swatch" style="background: #0ea5e9" aria-hidden="true"></span>
+              Agua probable · Sentinel-1 · {{ fechaLegible(satelite.procedencia.fecha_escena) }}
+            </li>
+          </ul>
+          <p class="map-legend">Máscara experimental, no oficial: no es una alerta ni una medición de inundación.</p>
+        } @else if (aguaCargando()) {
+          <p class="map-legend" role="status">Cargando máscara de agua satelital…</p>
+        }
+      }
+      @if (aguaError()) {
+        <p class="map-legend error" role="alert">No se pudo cargar la máscara de agua satelital.</p>
+      }
+    </div>
+    @if (cargando()) {
+      <p class="map-state" role="status">Cargando mapa…</p>
+    }
+    @if (error()) {
+      <p class="map-state error" role="alert">No fue posible cargar el mapa. Revisa la conexión de red.</p>
+    }
+  </div>
+  <p class="map-foot">
+    Avisos oficiales de SENAMHI mostrados tal como se publican. El color representa el nivel publicado;
+    Atalaya no crea ni reclasifica alertas. Mapa base © OpenStreetMap contributors.
+    @if (aguaVisible()) {
+      Agua satelital: Sentinel-1 RTC (ESA/Copernicus; ASF/NASA) vía Microsoft Planetary Computer;
+      máscara experimental, no oficial.
+    }
+  </p>
+</section>

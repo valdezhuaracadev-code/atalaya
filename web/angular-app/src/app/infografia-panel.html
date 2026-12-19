@@ -1,0 +1,78 @@
+<section id="infografia" class="panel infografia-panel" aria-labelledby="infografia-title">
+  <div class="panel-heading">
+    <h2 id="infografia-title">Infografía para redes</h2>
+    <p>Elige tema y ámbito. Se arma con los avisos oficiales vigentes de SENAMHI (PNG 1080 × 1350).</p>
+  </div>
+
+  @if (errorOpciones()) {
+    <p class="state-note error" role="alert">No se pudieron cargar las opciones de la infografía.</p>
+  } @else if (opciones(); as op) {
+    <div class="infografia-controles">
+      <label>
+        <span>Tema</span>
+        <select (change)="cambiarTema($event)">
+          @for (item of op.temas; track item.id) {
+            <option [value]="item.id" [selected]="item.id === tema()">
+              {{ item.etiqueta }} ({{ item.total }})
+            </option>
+          }
+        </select>
+      </label>
+      <label>
+        <span>Ámbito</span>
+        <select (change)="cambiarAmbito($event)">
+          @for (item of op.ambitos; track item.id) {
+            <option [value]="item.id" [selected]="item.id === ambito()">
+              {{ item.etiqueta }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="infografia-cuerpo">
+      <div class="infografia-vista">
+        @if (generando()) {
+          <p class="state-note" role="status">Generando infografía…</p>
+        }
+        @if (errorImagen()) {
+          <p class="state-note error" role="alert">No se pudo generar la infografía. Intenta de nuevo.</p>
+        }
+        @if (imagenSegura(); as src) {
+          <img [src]="src" [alt]="descripcionImagen()" width="1080" height="1350" />
+        }
+      </div>
+      <div class="infografia-acciones">
+        <button
+          type="button"
+          class="infografia-btn primario"
+          [disabled]="!imagenSegura() || generando()"
+          (click)="descargar()"
+        >
+          Descargar PNG
+        </button>
+        @if (compartirDisponible) {
+          <button
+            type="button"
+            class="infografia-btn"
+            [disabled]="!imagenSegura() || generando()"
+            (click)="compartir()"
+          >
+            Compartir
+          </button>
+        }
+        @if (errorCompartir()) {
+          <p class="infografia-error" role="alert">
+            No se pudo abrir el menú para compartir. Descarga el PNG y compártelo.
+          </p>
+        }
+        <p class="infografia-nota">
+          Agrupa avisos oficiales por tema y nivel publicado. El color es apoyo visual: Atalaya no crea ni
+          reclasifica alertas.
+        </p>
+      </div>
+    </div>
+  } @else {
+    <p class="state-note" role="status">Cargando opciones…</p>
+  }
+</section>
